@@ -59,7 +59,7 @@ button.snd{padding:3px 10px;font-size:14px;flex:none}
 </style>
 
 <h2 id="learn">📚 Learn the words</h2>
-<p class="lead">Choose a group. Look at the line, press 🔊 to hear the word and its example, and repeat aloud.</p>
+<p class="lead">All 69 words are here. Choose a group or study them all. Look at the line, press 🔊 to hear the word and its example, and repeat aloud.</p>
 <div class="chips" id="gchips" role="group" aria-label="Word groups"></div>
 <div class="wgrid" id="vgrid"></div>
 
@@ -93,7 +93,8 @@ button.snd{padding:3px 10px;font-size:14px;flex:none}
 <div class="abar" style="justify-content:center;margin-top:12px"><button type="button" id="fno">✗ Still learning</button><button type="button" class="snd" id="fsnd" aria-label="Hear the word">🔊</button><button type="button" class="primary" id="fyes">✓ Know it</button></div>
 
 <h2 id="quiz">🎯 Quiz</h2>
-<p class="lead">Ten questions of four kinds: word to translation, translation to word, line to word, and listening.</p>
+<p class="lead">Four kinds of questions: word to translation, translation to word, line to word, and listening. Choose “All words” to test every word in the set. At the end you can repeat only your mistakes.</p>
+<div class="chips" id="qlen" role="group" aria-label="Quiz length"><button type="button" data-n="10" aria-pressed="true">10 questions</button><button type="button" data-n="20" aria-pressed="false">20 questions</button><button type="button" data-n="0" aria-pressed="false">All words</button></div>
 <div class="qz" id="qz" aria-live="polite"></div>
 
 <h2 id="write">⌨️ Write</h2>
@@ -107,7 +108,7 @@ button.snd{padding:3px 10px;font-size:14px;flex:none}
 <div class="tiles" id="tiles"></div>
 
 <h2 id="practice">🏋️ Practice in sentences</h2>
-<p class="lead">Now use the words the way you will use them in Task 1.</p>
+<p class="lead">Sixteen exercises. Now use the words the way you will use them in Task 1.</p>
 <div id="exwrap"></div>
 
 <h2 id="homework">🏠 Homework</h2>
@@ -117,8 +118,8 @@ button.snd{padding:3px 10px;font-size:14px;flex:none}
 <label><input type="checkbox" id="hw2">Take the quiz three times. Aim for 10 out of 10.</label>
 <label><input type="checkbox" id="hw3">Do the Write mode for groups 1, 2 and 6 with no spelling mistakes.</label>
 <label><input type="checkbox" id="hw4">Play Match and write down your best time.</label>
-<label><input type="checkbox" id="hw5">Do practice exercises 1–5.</label>
-<label><input type="checkbox" id="hw6">Write eight sentences about any graph: four with pattern 1 and four with pattern 2.</label>
+<label><input type="checkbox" id="hw5">Do practice exercises 1–8.</label>
+<label><input type="checkbox" id="hw6">Do practice exercises 9–16.</label>
 <label><input type="checkbox" id="hw7">Open the Writing lesson and describe the transport graph using ten words from this page.</label>
 </div>
 </main>
@@ -214,7 +215,7 @@ function chips(box,cur,onpick){box.innerHTML="";[["All words",-1]].concat(G.map(
   var b=el("button",null,c[0]);b.type="button";b.setAttribute("aria-pressed",c[1]===cur);b.onclick=function(){onpick(c[1])};box.appendChild(b)})}
 
 /* LEARN */
-var lg=0,vg=document.getElementById("vgrid");
+var lg=-1,vg=document.getElementById("vgrid");
 function renderLearn(){
   chips(document.getElementById("gchips"),lg,function(i){lg=i;renderLearn()});
   vg.innerHTML="";
@@ -262,13 +263,16 @@ function mkQ(x){
   if(t==="listen")return{x:x,t:t,ask:"",sub:"Listen and choose the word you hear",o:opts(x,function(y){return y.w},function(y){return y.w!==x.w}),a:x.w};
   return{x:x,t:t,ask:"",sub:"Which word describes this line?",o:opts(x,function(y){return y.w},function(y){return y.sh!==x.sh&&y.g!==5}),a:x.w};
 }
-function quiz(){qs=shuf(pool()).slice(0,10).map(mkQ);qi=0;qscore=0;qwrong=[];qShow()}
+var qn=10;
+function quiz(){qs=shuf(pool()).slice(0,qn||999).map(mkQ);qi=0;qscore=0;qwrong=[];qShow()}
+Array.prototype.forEach.call(document.querySelectorAll("#qlen button"),function(b){b.onclick=function(){qn=parseInt(b.dataset.n,10);Array.prototype.forEach.call(document.querySelectorAll("#qlen button"),function(x){x.setAttribute("aria-pressed",x===b)});quiz()}});
 function qShow(){
   qz.innerHTML="";
   if(qi>=qs.length){
     qz.appendChild(el("div","ask",qscore+" / "+qs.length+(qscore===qs.length?" 🏆":"")));
     if(qwrong.length)qz.appendChild(el("p",null,"<b>Review these words:</b> "+qwrong.map(function(x){return x.w+" — "+x.ua}).join(" · ")));
-    var again=el("button","primary","New quiz");again.type="button";again.onclick=quiz;qz.appendChild(again);return}
+    if(qwrong.length){var rt=el("button","primary","Repeat my mistakes ("+qwrong.length+")");rt.type="button";rt.style.marginRight="8px";rt.onclick=function(){var w=qwrong.filter(function(x,i,a){return a.indexOf(x)===i});qs=shuf(w).map(mkQ);qi=0;qscore=0;qwrong=[];qShow()};qz.appendChild(rt)}
+    var again=el("button",qwrong.length?null:"primary","New quiz");again.type="button";again.onclick=quiz;qz.appendChild(again);return}
   var q=qs[qi];
   qz.appendChild(el("span","meter","Question "+(qi+1)+" of "+qs.length+" · score "+qscore));
   qz.appendChild(el("p","mute small",q.sub));
@@ -293,7 +297,7 @@ function wNext(){
   document.getElementById("wmeter").textContent="Correct "+wok+" / "+wall;
   wz.innerHTML="";
   if(wdict){wz.appendChild(el("p","mute small","Listen and type the word you hear."));var pb=el("button","play","▶ Play the word");pb.type="button";pb.onclick=function(){if(!speak(clean(wx.w)))pb.textContent="No audio here. Switch the mode."};wz.appendChild(pb);wz.appendChild(el("div",null,"&nbsp;"))}
-  else{wz.appendChild(el("p","mute small","Type the English word · "+wx.pos));wz.appendChild(el("div",null,spark(wx.sh)));wz.appendChild(el("div","ask",wx.ua))}
+  else{wz.appendChild(el("p","mute small","Type the English word · "+wx.pos+" · starts with “"+wx.w.replace(/^(a|an|be) /,"").charAt(0)+"”"));wz.appendChild(el("div",null,spark(wx.sh)));wz.appendChild(el("div","ask",wx.ua))}
   var inp=el("input");inp.type="text";inp.id="winp";inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("aria-label","Type the English word");
   var chk=el("button","primary","Check");chk.type="button";chk.style.marginLeft="8px";
   var fb=el("div","fb",""),done=false;
@@ -377,6 +381,96 @@ var EX=[
 ["slump",["a sharp fall","a small rise","a peak"],0,"різкий занепад"],
 ["volatile",["always rising","changing a lot and often","completely stable"],1,"мінливий"],
 ["treble",["become three times bigger","become two times bigger","become smaller"],0,"потроїтися"]]}
+,{t:"6 · Opposites",d:"Choose the word with the opposite meaning.",k:"mc",q:[
+["rise",["fall","climb","grow"],0,"rise ↑ / fall ↓"],
+["soar",["rocket","plummet","surge"],1,"both are fast, but in opposite directions"],
+["a peak",["a high","a low","a plateau"],1,"highest point / lowest point"],
+["an upward trend",["a downturn","a boom","a surge"],0,"up / down"],
+["increase",["double","go up","decrease"],2,"increase ↑ / decrease ↓"],
+["stability",["instability","a levelling off","no change"],0,"stable / unstable"],
+["sharply",["steeply","slightly","rapidly"],1,"a big change / a small change"],
+["remain stable",["stay constant","fluctuate","level off"],1,"no change / changing all the time"]]},
+{t:"7 · Odd one out",d:"Three words belong together. Choose the one that does not.",k:"mc",q:[
+["Which is different?",["rise","climb","dip","grow"],2,"dip = a small fall. The others go up."],
+["Which is different?",["plunge","plummet","soar","slump"],2,"soar goes up. The others fall fast."],
+["Which is different?",["stable","volatile","steady","constant"],1,"volatile = changing a lot."],
+["Which is different?",["sharply","steeply","rapidly","slightly"],3,"slightly = a little. The others are strong."],
+["Which is different?",["peak","a high","a low","reach a peak"],2,"a low = the minimum."],
+["Which is different?",["remain","stay","fluctuate","maintain the same level"],2,"fluctuate = go up and down."],
+["Which is different?",["gradually","slowly","moderately","quickly"],3,"quickly is fast. The others are slow or small."],
+["Which is different?",["decrease","decline","drop","boom"],3,"boom = grow very fast."]]},
+{t:"8 · Past forms",d:"Graphs about the past need the Past Simple. Type the past form.",k:"in",q:[
+["rise →",["rose"]],["fall →",["fell"]],["grow →",["grew"]],["go up →",["went up"]],["stand at →",["stood at"]],
+["begin at →",["began at"]],["hit a low →",["hit a low"]],["level off →",["levelled off","leveled off"]],["plateau →",["plateaued"]],["double →",["doubled"]]]},
+{t:"9 · Word building",d:"Type the noun for each word.",k:"in",q:[
+["grow →",["growth"]],["reduce →",["reduction","a reduction"]],["stable →",["stability"]],["fluctuate →",["fluctuation","a fluctuation"]],
+["volatile →",["volatility"]],["unstable →",["instability"]],["level off →",["levelling off","a levelling off","leveling off"]],["double →",["doubling","a doubling"]]]},
+{t:"10 · Fill the gaps",d:"Complete each sentence with one word from the box.",k:"in",
+pre:"<p><b>dip · downturn · peaked · plateau · remained · slump · stood · surged · trebled · volatile</b></p>",q:[
+["Online sales ______ during the holidays, rising from 2 to 9 million.",["surged"]],
+["There was a small ______ in March, but sales recovered in April.",["dip"]],
+["After years of growth, the number reached a ______ and stopped rising.",["plateau"]],
+["Oil prices were very ______ and changed every week.",["volatile"]],
+["Visitor numbers ______ at 90,000 in August, the highest figure of the year.",["peaked"]],
+["In 2000, the unemployment rate ______ at 8%.",["stood"]],
+["Profits ______, going from $1m to $3m.",["trebled"]],
+["The economic ______ led to lower sales across the country.",["downturn"]],
+["The figure ______ unchanged for five years.",["remained"]],
+["There was a ______ in sales in winter, when they fell from 500 to 100.",["slump"]]]},
+{t:"11 · Noun or verb?",d:"Choose the correct form for the sentence.",k:"mc",q:[
+["There was a sharp ___ in sales.",["rise","rose","risen"],0,"after a/an + adjective → noun"],
+["Sales ___ sharply in 2010.",["rise","rose","risen"],1,"in 2010 → Past Simple"],
+["The population has ___ steadily since 2000.",["grew","grown","grow"],1,"has + V3"],
+["There was strong ___ in exports.",["grow","grew","growth"],2,"noun: growth"],
+["Prices ___ by 5% last year.",["fell","fall","fallen"],0,"last year → Past Simple"],
+["There was a ___ of 15% in costs.",["reduce","reduction","reduced"],1,"noun: a reduction of"],
+["The market was very ___.",["instability","unstable","unstably"],1,"be + adjective"],
+["There was a period of ___.",["stable","stability","stabilise"],1,"of + noun"]]},
+{t:"12 · Adverb or adjective?",d:"Verb + adverb, adjective + noun. Choose the correct word.",k:"mc",q:[
+["a ___ increase",["steady","steadily"],0,"before a noun → adjective"],
+["increased ___",["steady","steadily"],1,"after a verb → adverb"],
+["a ___ fall",["sharp","sharply"],0,"before a noun → adjective"],
+["fell ___",["gradual","gradually"],1,"after a verb → adverb"],
+["a ___ rise",["slight","slightly"],0,"before a noun → adjective"],
+["grew ___",["considerable","considerably"],1,"after a verb → adverb"],
+["a ___ drop",["significant","significantly"],0,"before a noun → adjective"],
+["rose ___",["rapid","rapidly"],1,"after a verb → adverb"]]},
+{t:"13 · Rewrite with a verb",d:"Change pattern 2 into pattern 1: subject + verb + adverb. Then check.",k:"rv",q:[
+["There was a sharp fall in prices.","Prices fell sharply."],
+["There was a steady rise in exports.","Exports rose steadily."],
+["There was a slight decrease in costs.","Costs decreased slightly."],
+["There was a gradual decline in bus use.","Bus use declined gradually."],
+["There was a rapid increase in online sales.","Online sales increased rapidly."],
+["There was a significant drop in unemployment.","Unemployment dropped significantly."],
+["There was a considerable growth in tourism.","Tourism grew considerably."],
+["There was a steep climb in profits.","Profits climbed steeply."]]},
+{t:"14 · Describe the numbers",d:"Write one sentence for each set of numbers. Use a verb, an adverb and the correct prepositions. Then compare.",k:"rv",q:[
+["Sales: 2010 = 20 → 2015 = 60 (very fast)","Sales soared from 20 to 60 between 2010 and 2015."],
+["Prices: $10 → $9.80","Prices fell slightly, from $10 to $9.80."],
+["Visitors: 500, 500, 500, 500","The number of visitors remained stable at 500."],
+["Profit: $1m → $2m","Profits doubled, from $1m to $2m."],
+["Oil: $50, $70, $45, $68, $52","Oil prices fluctuated between $45 and $70."],
+["Users: 10, 40, 90 (highest in July), 60","The number of users peaked at 90 in July."],
+["Costs: 100 → 100 → 40 (in one month)","Costs plummeted from 100 to 40 in one month."],
+["Exports: 20 → 50 → 51 → 50","Exports rose to 50 and then levelled off."]]},
+{t:"15 · Translate into English",d:"Write your translation. Then compare it with the model.",k:"rv",q:[
+["Продажі різко зросли у 2015 році.","Sales rose sharply in 2015."],
+["Відбулося незначне падіння цін.","There was a slight fall in prices."],
+["Показник залишався стабільним на рівні 20%.","The figure remained stable at 20%."],
+["Ціни на нафту коливалися протягом року.","Oil prices fluctuated during the year."],
+["Кількість туристів досягла піку в липні.","The number of tourists peaked in July. / reached a peak in July."],
+["Прибуток подвоївся за п'ять років.","Profits doubled in five years."],
+["Безробіття поступово знижувалося.","Unemployment declined gradually."],
+["Після 2010 року продажі вирівнялися на рівні 50.","After 2010, sales levelled off at 50."]]},
+{t:"16 · Spelling",d:"Choose the correct spelling.",k:"mc",q:[
+["коливатися",["fluctuate","flactuate","fluctuete"],0,"fluctuate"],
+["плато",["platoe","plateau","platau"],1,"plateau"],
+["погіршуватися",["deteriorate","deteriarate","detereorate"],0,"deteriorate"],
+["суттєво",["significantly","significantely","signifficantly"],0,"significantly"],
+["поступово",["gradualy","gradually","graduelly"],1,"gradually"],
+["значно",["considerably","considerabely","concidarably"],0,"considerably"],
+["різко впав",["plumeted","plummetted","plummeted"],2,"plummeted"],
+["мінливий",["volatil","volatile","vollatile"],1,"volatile"]]}
 ];
 boot(EX,"ielts-v-");
 
