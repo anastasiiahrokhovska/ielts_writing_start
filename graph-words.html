@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Graph Words: тренажер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">IELTS Start</a><a href="writing.html">✍️ Writing</a><a href="graph-words.html" aria-current="page">📈 Graph words</a><a href="listening.html">🎧 Listening</a><a href="reading.html">📖 Reading</a><a href="speaking.html">🎤 Speaking</a></div><nav aria-label="Lesson sections">
+<a href="#learn">📚 Learn</a><a href="#patterns">🧱 Patterns</a><a href="#cards">🃏 Flashcards</a><a href="#quiz">🎯 Quiz</a><a href="#write">⌨️ Write</a><a href="#match">🧩 Match</a><a href="#practice">🏋️ Practice</a><a href="#homework">🏠 Homework</a>
+</nav></div>
+<main>
+<header class="hero">
+<span class="eyebrow">IELTS Academic · Writing Task 1</span>
+<h1>See the line. <mark>Say the word.</mark></h1>
+<p class="lead" style="margin-top:18px">All the words you need to describe trends in graphs. Learn them, hear them, then train with flashcards, quizzes, typing and a matching game.</p>
+<div class="bento">
+<div class="big"><b id="nwords">69</b><span>words and phrases</span></div>
+<div><b>6</b><span>groups, from “rise” to “slightly”</span></div>
+<div><b>5</b><span>ways to train</span></div>
+<div><b>🔊</b><span>pronunciation for every word</span></div>
+</div>
+</header>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.v{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.v svg,.fc svg{width:100%;height:50px;display:block;margin-bottom:6px}
+.v polyline,.fc polyline,.q svg polyline,.qz svg polyline{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.v circle,.fc circle,.q svg circle,.qz svg circle{fill:var(--ink)}
+.v .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.v b{font:800 18px/1.2 var(--disp)}
+.v .ipa,.fc .ipa{font-size:13.5px;color:var(--mute)}
+.v .pos{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.v i{font-size:14.5px;margin-top:4px}
+button.snd{padding:3px 10px;font-size:14px;flex:none}
+.q svg{width:96px;height:46px;vertical-align:middle;margin-right:8px;background:#fff;border-radius:10px}
+.fc{background:var(--card);border:2px solid var(--line);border-radius:26px;min-height:270px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;gap:6px}
+.fc:hover{border-color:var(--acc)}
+.fc svg{max-width:260px;height:80px}
+.fc .big{font:800 clamp(28px,5vw,42px)/1.1 var(--disp)}
+.fc .hint{font-size:13px;color:var(--mute);margin-top:10px}
+.fc .ex{font-style:italic;margin-top:6px}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.qz .ask{font:800 26px/1.2 var(--disp);margin:6px 0 14px}
+.qz svg{width:220px;max-width:100%;height:70px;display:block;margin:6px 0 12px;background:#fff;border-radius:12px}
+.qz .opts button{font-size:16px;padding:10px 18px}
+.qz input[type=text]{font-size:18px;width:min(100%,360px);padding:10px 14px;background:#fff}
+.meter{font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tiles button{border-radius:16px;padding:16px 10px;min-height:74px;font-size:15px;line-height:1.25}
+.tiles button.sel{background:var(--acc-soft);border-color:var(--acc)}
+.tiles button.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);cursor:default}
+.tiles button.miss{background:var(--bad-soft);border-color:var(--bad)}
+</style>
+
+<h2 id="learn">📚 Learn the words</h2>
+<p class="lead">Choose a group. Look at the line, press 🔊 to hear the word and its example, and repeat aloud.</p>
+<div class="chips" id="gchips" role="group" aria-label="Word groups"></div>
+<div class="wgrid" id="vgrid"></div>
+
+<h2 id="patterns">🧱 Three sentence patterns</h2>
+<p class="lead">With these three patterns you can describe any change in two different ways.</p>
+<div class="anat">
+<div class="p1"><small>Pattern 1 · subject + verb + adverb</small>Sales <b>rose sharply</b>. · Prices <b>fell slightly</b>.</div>
+<div class="p2"><small>Pattern 2 · There was + a/an + adjective + noun + in</small>There was <b>a sharp rise in</b> sales. · There was <b>a slight fall in</b> prices.</div>
+<div class="p3"><small>Pattern 3 · numbers: to, by, at, of</small>rose <b>to</b> 50% (до) · rose <b>by</b> 10% (на) · stood <b>at</b> 8% (на рівні) · a rise <b>of</b> 10%</div>
+</div>
+<h3>Adverb → adjective</h3>
+<div class="card"><ul class="plist">
+<li><b>sharply → sharp</b> — різко → різкий — <i>rose sharply · a sharp rise</i></li>
+<li><b>rapidly → rapid</b> — швидко → швидкий — <i>grew rapidly · rapid growth</i></li>
+<li><b>steeply → steep</b> — стрімко → стрімкий — <i>fell steeply · a steep fall</i></li>
+<li><b>considerably → considerable</b> — значно → значний — <i>increased considerably · a considerable increase</i></li>
+<li><b>significantly → significant</b> — суттєво → суттєвий — <i>dropped significantly · a significant drop</i></li>
+<li><b>steadily → steady</b> — рівномірно → рівномірний — <i>rose steadily · a steady rise</i></li>
+<li><b>gradually → gradual</b> — поступово → поступовий — <i>declined gradually · a gradual decline</i></li>
+<li><b>slightly → slight</b> — трохи → незначний — <i>fell slightly · a slight fall</i></li>
+</ul></div>
+
+<h2 id="cards">🃏 Train</h2>
+<p class="lead">Choose which words to train. The same choice works for flashcards, the quiz, typing and the matching game.</p>
+<div class="chips" id="tchips" role="group" aria-label="Words to train"></div>
+
+<h3>Flashcards</h3>
+<p>Tap the card to flip it. Mark each word honestly. Words you are still learning come back at the end.</p>
+<div class="abar"><button type="button" id="fdir">Front: English</button><button type="button" id="fshuf">Shuffle</button><button type="button" id="freset">Reset progress</button><span class="meter" id="fmeter"></span></div>
+<div class="fc" id="fc" role="button" tabindex="0" aria-live="polite"></div>
+<div class="abar" style="justify-content:center;margin-top:12px"><button type="button" id="fno">✗ Still learning</button><button type="button" class="snd" id="fsnd" aria-label="Hear the word">🔊</button><button type="button" class="primary" id="fyes">✓ Know it</button></div>
+
+<h2 id="quiz">🎯 Quiz</h2>
+<p class="lead">Ten questions of four kinds: word to translation, translation to word, line to word, and listening.</p>
+<div class="qz" id="qz" aria-live="polite"></div>
+
+<h2 id="write">⌨️ Write</h2>
+<p class="lead">Type the English word. Spelling counts, just like in the exam.</p>
+<div class="abar"><button type="button" id="wmode" aria-pressed="false">Mode: from translation</button><span class="meter" id="wmeter"></span></div>
+<div class="qz" id="wz" aria-live="polite"></div>
+
+<h2 id="match">🧩 Match</h2>
+<p class="lead">Find the pairs: English word and Ukrainian translation. Try to beat your time.</p>
+<div class="abar"><button type="button" class="primary" id="mnew">New game</button><span class="pill" id="mtime">00:00</span><span class="small mute" id="mbest"></span></div>
+<div class="tiles" id="tiles"></div>
+
+<h2 id="practice">🏋️ Practice in sentences</h2>
+<p class="lead">Now use the words the way you will use them in Task 1.</p>
+<div id="exwrap"></div>
+
+<h2 id="homework">🏠 Homework</h2>
+<div class="card hw" id="hw">
+<label><input type="checkbox" id="hw0">Listen to every word in groups 1 and 2 and repeat it aloud.</label>
+<label><input type="checkbox" id="hw1">Go through the flashcards until every word is marked “Know it”.</label>
+<label><input type="checkbox" id="hw2">Take the quiz three times. Aim for 10 out of 10.</label>
+<label><input type="checkbox" id="hw3">Do the Write mode for groups 1, 2 and 6 with no spelling mistakes.</label>
+<label><input type="checkbox" id="hw4">Play Match and write down your best time.</label>
+<label><input type="checkbox" id="hw5">Do practice exercises 1–5.</label>
+<label><input type="checkbox" id="hw6">Write eight sentences about any graph: four with pattern 1 and four with pattern 2.</label>
+<label><input type="checkbox" id="hw7">Open the Writing lesson and describe the transport graph using ten words from this page.</label>
+</div>
+</main>
+<script src="common.js"></script>
+<script>
+
+var G=[
+["⬆️ Going up",[
+"rise|/raɪz/|зростати; зростання|verb / noun|Sales rose by 10%. · a rise of 10%|up",
+"increase|/ɪnˈkriːs/ (v) · /ˈɪnkriːs/ (n)|збільшуватися; збільшення|verb / noun|Prices increased to $5. · an increase of $5|up",
+"grow|/ɡrəʊ/|рости|verb|The population grew steadily.|up",
+"growth|/ɡrəʊθ/|зростання|noun|There was strong growth in exports.|up",
+"climb|/klaɪm/|підніматися|verb / noun|Profits climbed to $2m.|up",
+"go up|/ɡəʊ ʌp/|піднятися|phrasal verb|Unemployment went up by 2%.|up",
+"an upward trend|/ˈʌpwəd trend/|тенденція до зростання|noun phrase|There was an upward trend in prices.|up",
+"jump|/dʒʌmp/|стрибнути (різко зрости)|verb|Sales jumped from 5 to 9 million.|upfast",
+"rocket|/ˈrɒkɪt/|стрімко злетіти|verb|Prices rocketed in 2010.|upfast",
+"soar|/sɔː/|злетіти|verb|Demand soared to 500 units.|upfast",
+"surge|/sɜːdʒ/|різкий сплеск|verb / noun|There was a surge in sales.|upfast",
+"boom|/buːm/|бум, стрімкий розквіт|verb / noun|Tourism boomed in July.|upfast",
+"double|/ˈdʌbl/|подвоїтися (2×)|verb|Exports doubled.|upfast",
+"treble / triple|/ˈtrebl/ · /ˈtrɪpl/|потроїтися (3×)|verb|Profits trebled in a year.|upfast",
+"a doubling / trebling in + noun|/ˈdʌblɪŋ/ · /ˈtreblɪŋ/|подвоєння / потроєння|noun phrase|a doubling in sales|upfast"]],
+["⬇️ Going down",[
+"fall|/fɔːl/|падати; падіння|verb / noun|Sales fell by 5%. · a fall of 5%|down",
+"decline|/dɪˈklaɪn/|знижуватися; спад|verb / noun|Numbers declined to 20%.|down",
+"decrease|/dɪˈkriːs/ (v) · /ˈdiːkriːs/ (n)|зменшуватися; зменшення|verb / noun|Use decreased slightly.|down",
+"drop|/drɒp/|падати; падіння|verb / noun|Prices dropped by $2.|down",
+"go down|/ɡəʊ daʊn/|знизитися|phrasal verb|Costs went down by 3%.|down",
+"reduction|/rɪˈdʌkʃn/|скорочення|noun|a reduction of 15%|down",
+"downturn|/ˈdaʊntɜːn/|спад (економічний)|noun|a downturn in sales|down",
+"downswing|/ˈdaʊnswɪŋ/|нисхідне коливання|noun|a downswing in prices|down",
+"deteriorate|/dɪˈtɪəriəreɪt/|погіршуватися|verb|Conditions deteriorated.|down",
+"dip|/dɪp/|невеликий спад|verb / noun|There was a dip in March.|dip",
+"plunge|/plʌndʒ/|різко впасти|verb / noun|Shares plunged to $1.|downfast",
+"plummet|/ˈplʌmɪt/|різко впасти|verb / noun|Prices plummeted in May.|downfast",
+"dive|/daɪv/|різко «пірнути» вниз|verb|Profits dived by 40%.|downfast",
+"slump|/slʌmp/|різкий занепад|verb / noun|Sales slumped in winter.|downfast"]],
+["➡️ No change",[
+"stay|/steɪ/|залишатися|verb|Prices stayed stable.|flat",
+"remain|/rɪˈmeɪn/|залишатися|verb|The rate remained unchanged.|flat",
+"maintain the same level|/meɪnˈteɪn/|утримувати рівень|verb phrase|Sales maintained the same level.|flat",
+"do not change|/duː nɒt tʃeɪndʒ/|не змінюватися|verb phrase|The figure did not change.|flat",
+"no change|/nəʊ tʃeɪndʒ/|відсутність змін|noun phrase|There was no change in 2012.|flat",
+"stable / steady / static / unchanged|/ˈsteɪbl/ · /ˈstedi/ · /ˈstætɪk/|стабільний, незмінний|adjective|remained steady at 20%|flat",
+"constant|/ˈkɒnstənt/|сталий|adjective|stayed constant|flat",
+"stability|/stəˈbɪləti/|стабільність|noun|a period of stability|flat",
+"stabilise|/ˈsteɪbəlaɪz/|стабілізуватися|verb|Prices stabilised at $5.|plateau",
+"level off / level out|/ˈlevl ɒf/|вирівнятися|phrasal verb|Sales levelled off at 50.|plateau",
+"a levelling off|/ˈlevəlɪŋ ɒf/|вирівнювання|noun|a levelling off at 50|plateau",
+"plateau|/ˈplætəʊ/|плато; вийти на плато|noun / verb|Sales plateaued at 30. · reach a plateau|plateau"]],
+["📍 Positions and peaks",[
+"stand at / was|/stænd æt/|становити (на рівні)|verb|The rate stood at 8%.|flat",
+"start / begin at|/stɑːt æt/|починатися на рівні|verb phrase|It began at 20 units.|flat",
+"end / finish at|/end æt/|закінчуватися на рівні|verb phrase|It ended at 40 units.|flat",
+"reach|/riːtʃ/|досягати|verb|Sales reached 100.|up",
+"peak|/piːk/|досягти піку; пік|verb / noun|Sales peaked at 90. · a peak of 90|peak",
+"reach a peak / a high of|/riːtʃ ə piːk/|досягти максимуму|verb phrase|It reached a high of 90.|peak",
+"a high|/ə haɪ/|максимум|noun|a high of 80%|peak",
+"reach a low of|/riːtʃ ə ləʊ/|досягти мінімуму|verb phrase|It reached a low of 10.|low",
+"a low|/ə ləʊ/|мінімум|noun|a low of 5%|low",
+"hit its lowest point|/hɪt ɪts ˈləʊɪst pɔɪnt/|досягти найнижчої точки|verb phrase|It hit its lowest point in May.|low"]],
+["〰️ Fluctuation",[
+"fluctuate|/ˈflʌktʃueɪt/|коливатися|verb|Prices fluctuated around $5.|fluct",
+"a fluctuation|/ˌflʌktʃuˈeɪʃn/|коливання|noun|a fluctuation in prices|fluct",
+"be unstable|/bi ʌnˈsteɪbl/|бути нестабільним|adjective|The market was unstable.|fluct",
+"instability|/ˌɪnstəˈbɪləti/|нестабільність|noun|instability in the market|fluct",
+"be volatile|/ˈvɒlətaɪl/|бути мінливим|adjective|Oil prices were volatile.|fluct",
+"volatility|/ˌvɒləˈtɪləti/|мінливість|noun|volatility in prices|fluct"]],
+["🚀 Adverbs: how?",[
+"sharply|/ˈʃɑːpli/|різко|adverb|Sales rose sharply.|sharp",
+"rapidly|/ˈræpɪdli/|швидко|adverb|Prices fell rapidly.|sharp",
+"quickly|/ˈkwɪkli/|швидко|adverb|Numbers grew quickly.|sharp",
+"steeply|/ˈstiːpli/|круто, стрімко|adverb|Costs rose steeply.|sharp",
+"considerably|/kənˈsɪdərəbli/|значно|adverb|Profits increased considerably.|mid",
+"significantly|/sɪɡˈnɪfɪkəntli/|суттєво|adverb|Sales dropped significantly.|mid",
+"substantially|/səbˈstænʃəli/|істотно|adverb|Exports grew substantially.|mid",
+"steadily|/ˈstedɪli/|неухильно, рівномірно|adverb|Numbers rose steadily.|mid",
+"gradually|/ˈɡrædʒuəli/|поступово|adverb|Use declined gradually.|slow",
+"moderately|/ˈmɒdərətli/|помірно|adverb|Prices rose moderately.|slow",
+"slightly|/ˈslaɪtli/|трохи, незначно|adverb|Sales fell slightly.|slow",
+"slowly|/ˈsləʊli/|повільно|adverb|Growth continued slowly.|slow"]]
+];
+var SH={up:"5,44 75,12",upfast:"5,46 40,42 52,10 75,6",down:"5,12 75,42",dip:"5,18 30,18 42,36 54,18 75,18",downfast:"5,8 40,12 52,44 75,48",flat:"5,27 75,27",plateau:"5,46 32,16 75,14",peak:"5,44 40,8 75,36",low:"5,10 40,46 75,22",fluct:"5,32 18,14 31,38 44,16 57,36 75,18",sharp:"5,48 28,46 44,8 75,6",mid:"5,42 75,16",slow:"5,32 75,24"};
+var DOT={peak:[40,8],low:[40,46]};
+var ALL=[];G.forEach(function(g,gi){g[1].forEach(function(s){var p=s.split("|");ALL.push({w:p[0],ipa:p[1],ua:p[2],pos:p[3],ex:p[4],sh:p[5],g:gi})})});
+document.getElementById("nwords").textContent=ALL.length;
+function spark(s){return "<svg viewBox='0 0 80 54' preserveAspectRatio='none' aria-hidden='true'>"+(DOT[s]?"<circle cx='"+DOT[s][0]+"' cy='"+DOT[s][1]+"' r='4.5'/>":"")+"<polyline points='"+SH[s]+"'/></svg>"}
+function clean(w){return w.replace(/\s*\+ noun/,"").replace(/\s*\/\s*/g,", ")}
+function say(x,withEx){speak(withEx?[clean(x.w)+".",x.ex.replace(/ · /g,". ")]:clean(x.w))}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+function chips(box,cur,onpick){box.innerHTML="";[["All words",-1]].concat(G.map(function(g,i){return [g[0],i]})).forEach(function(c){
+  var b=el("button",null,c[0]);b.type="button";b.setAttribute("aria-pressed",c[1]===cur);b.onclick=function(){onpick(c[1])};box.appendChild(b)})}
+
+/* LEARN */
+var lg=0,vg=document.getElementById("vgrid");
+function renderLearn(){
+  chips(document.getElementById("gchips"),lg,function(i){lg=i;renderLearn()});
+  vg.innerHTML="";
+  ALL.filter(function(x){return lg<0||x.g===lg}).forEach(function(x){
+    var d=el("div","v",spark(x.sh)+"<div class='hd'><b>"+x.w+"</b></div><span class='ipa'>"+x.ipa+"</span><span class='pos'>"+x.pos+"</span><span>"+x.ua+"</span><i>"+x.ex+"</i>");
+    var b=el("button","snd","🔊");b.type="button";b.setAttribute("aria-label","Hear "+x.w);b.onclick=function(){say(x,true)};
+    d.querySelector(".hd").appendChild(b);vg.appendChild(d)});
+}
+renderLearn();
+
+/* TRAIN POOL */
+var tg=-1;
+function pool(){return ALL.filter(function(x){return tg<0||x.g===tg})}
+function renderT(){chips(document.getElementById("tchips"),tg,function(i){tg=i;renderT();fStart();quiz();wNext();mNew()})}
+
+/* FLASHCARDS */
+var known={},deck=[],fi=0,flip=false,fEn=true,fc=document.getElementById("fc");
+try{known=JSON.parse(store("ielts-v-known")||"{}")||{}}catch(e){known={}}
+function fStart(){deck=shuf(pool().filter(function(x){return !known[x.w]}));fi=0;flip=false;fShow()}
+function fShow(){
+  var p=pool(),k=p.filter(function(x){return known[x.w]}).length;
+  document.getElementById("fmeter").textContent="Known "+k+" / "+p.length;
+  if(!deck.length||fi>=deck.length){fc.innerHTML="<span class='big'>"+(k===p.length?"All done! 🎉":"Round finished")+"</span><span class='hint'>"+(k===p.length?"You know every word in this set. Press Reset progress to start again.":"Tap to study the words you are still learning.")+"</span>";return}
+  var x=deck[fi],en=spark(x.sh)+"<span class='big'>"+x.w+"</span><span class='ipa'>"+x.ipa+"</span>",ua="<span class='big'>"+x.ua+"</span><span class='ipa'>"+x.pos+"</span>";
+  var front=fEn?en:ua,back=(fEn?ua:en)+"<span class='ex'>"+x.ex+"</span>";
+  fc.innerHTML=(flip?back:front)+"<span class='hint'>"+(flip?"":"Tap to flip · ")+(fi+1)+" of "+deck.length+"</span>";
+}
+function fFlip(){if(!deck.length||fi>=deck.length){fStart();return}flip=!flip;fShow()}
+fc.onclick=fFlip;fc.onkeydown=function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();fFlip()}};
+document.getElementById("fyes").onclick=function(){if(fi>=deck.length)return;known[deck[fi].w]=1;store("ielts-v-known",JSON.stringify(known));fi++;flip=false;fShow()};
+document.getElementById("fno").onclick=function(){if(fi>=deck.length)return;deck.push(deck[fi]);fi++;flip=false;fShow()};
+document.getElementById("fsnd").onclick=function(){if(fi<deck.length)say(deck[fi],flip)};
+document.getElementById("fshuf").onclick=fStart;
+document.getElementById("freset").onclick=function(){known={};store("ielts-v-known","{}");fStart()};
+document.getElementById("fdir").onclick=function(){fEn=!fEn;this.textContent="Front: "+(fEn?"English":"Ukrainian");flip=false;fShow()};
+
+/* QUIZ */
+var qz=document.getElementById("qz"),qs=[],qi=0,qscore=0,qwrong=[];
+function opts(x,key,diff){var r=[key(x)];shuf(ALL).forEach(function(y){if(r.length<4&&diff(y)&&r.indexOf(key(y))<0)r.push(key(y))});return shuf(r)}
+function mkQ(x){
+  var types=["ua","en","listen"];if(x.g!==5)types.push("shape");
+  var t=types[Math.random()*types.length|0];
+  if(t==="ua")return{x:x,t:t,ask:x.w,sub:"Choose the translation",o:opts(x,function(y){return y.ua},function(y){return y.ua!==x.ua}),a:x.ua};
+  if(t==="en")return{x:x,t:t,ask:x.ua,sub:"Choose the English word",o:opts(x,function(y){return y.w},function(y){return y.ua!==x.ua}),a:x.w};
+  if(t==="listen")return{x:x,t:t,ask:"",sub:"Listen and choose the word you hear",o:opts(x,function(y){return y.w},function(y){return y.w!==x.w}),a:x.w};
+  return{x:x,t:t,ask:"",sub:"Which word describes this line?",o:opts(x,function(y){return y.w},function(y){return y.sh!==x.sh&&y.g!==5}),a:x.w};
+}
+function quiz(){qs=shuf(pool()).slice(0,10).map(mkQ);qi=0;qscore=0;qwrong=[];qShow()}
+function qShow(){
+  qz.innerHTML="";
+  if(qi>=qs.length){
+    qz.appendChild(el("div","ask",qscore+" / "+qs.length+(qscore===qs.length?" 🏆":"")));
+    if(qwrong.length)qz.appendChild(el("p",null,"<b>Review these words:</b> "+qwrong.map(function(x){return x.w+" — "+x.ua}).join(" · ")));
+    var again=el("button","primary","New quiz");again.type="button";again.onclick=quiz;qz.appendChild(again);return}
+  var q=qs[qi];
+  qz.appendChild(el("span","meter","Question "+(qi+1)+" of "+qs.length+" · score "+qscore));
+  qz.appendChild(el("p","mute small",q.sub));
+  if(q.t==="shape")qz.appendChild(el("div",null,spark(q.x.sh)));
+  if(q.t==="listen"){var pb=el("button","play","▶ Play the word");pb.type="button";pb.onclick=function(){if(!speak(clean(q.x.w)))pb.textContent="No audio here: "+q.x.w};qz.appendChild(pb);qz.appendChild(el("div",null,"&nbsp;"))}
+  if(q.ask)qz.appendChild(el("div","ask",q.ask));
+  var o=el("div","opts"),fb=el("div","fb",""),locked=false;
+  q.o.forEach(function(txt){var b=el("button",null,txt);b.type="button";b.onclick=function(){
+    if(locked)return;locked=true;
+    if(txt===q.a){b.className="ok";qscore++}else{b.className="no";qwrong.push(q.x);Array.prototype.forEach.call(o.children,function(c){if(c.textContent===q.a)c.className="ok"})}
+    fb.innerHTML="<b>"+q.x.w+"</b> — "+q.x.ua+" · <i>"+q.x.ex+"</i>";
+    var nx=el("button","primary",qi+1<qs.length?"Next →":"See result");nx.type="button";nx.style.marginTop="12px";nx.onclick=function(){qi++;qShow()};qz.appendChild(nx);nx.focus()};
+    o.appendChild(b)});
+  qz.appendChild(o);qz.appendChild(fb);
+}
+
+/* WRITE */
+var wz=document.getElementById("wz"),wdict=false,wx=null,wok=0,wall=0;
+function accepted(x){var a=[x.w].concat(x.w.split(" / "));return a.concat(a.map(function(s){return s.replace(/^(a|an|be) /,"")}))}
+function wNext(){
+  var p=pool().filter(function(x){return x.w.indexOf("+")<0});wx=p[Math.random()*p.length|0];
+  document.getElementById("wmeter").textContent="Correct "+wok+" / "+wall;
+  wz.innerHTML="";
+  if(wdict){wz.appendChild(el("p","mute small","Listen and type the word you hear."));var pb=el("button","play","▶ Play the word");pb.type="button";pb.onclick=function(){if(!speak(clean(wx.w)))pb.textContent="No audio here. Switch the mode."};wz.appendChild(pb);wz.appendChild(el("div",null,"&nbsp;"))}
+  else{wz.appendChild(el("p","mute small","Type the English word · "+wx.pos));wz.appendChild(el("div",null,spark(wx.sh)));wz.appendChild(el("div","ask",wx.ua))}
+  var inp=el("input");inp.type="text";inp.id="winp";inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("aria-label","Type the English word");
+  var chk=el("button","primary","Check");chk.type="button";chk.style.marginLeft="8px";
+  var fb=el("div","fb",""),done=false;
+  function check(){
+    if(done){wNext();return}
+    done=true;wall++;var ok=accepted(wx).some(function(a){return same(a,inp.value)});if(ok)wok++;
+    inp.className=ok?"ok":"no";fb.innerHTML=(ok?"✓ ":"✗ ")+"<b>"+wx.w+"</b> "+wx.ipa+" — "+wx.ua+" · <i>"+wx.ex+"</i>";
+    chk.textContent="Next →";document.getElementById("wmeter").textContent="Correct "+wok+" / "+wall;
+  }
+  chk.onclick=check;inp.onkeydown=function(e){if(e.key==="Enter")check()};
+  wz.appendChild(inp);wz.appendChild(chk);wz.appendChild(fb);
+}
+document.getElementById("wmode").onclick=function(){wdict=!wdict;this.textContent="Mode: "+(wdict?"dictation":"from translation");this.setAttribute("aria-pressed",wdict);wNext()};
+
+/* MATCH */
+var tiles=document.getElementById("tiles"),msel=null,mleft=0,mt=0,miv=null,mlock=false;
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function mNew(){
+  clearInterval(miv);mt=0;msel=null;mlock=false;document.getElementById("mtime").textContent="00:00";
+  var seen={},pick=[];shuf(pool()).forEach(function(x){if(pick.length<6&&!seen[x.ua]){seen[x.ua]=1;pick.push(x)}});
+  mleft=pick.length;tiles.innerHTML="";
+  var items=[];pick.forEach(function(x,i){items.push({k:i,t:x.w});items.push({k:i,t:x.ua})});
+  shuf(items).forEach(function(it){var b=el("button",null,it.t);b.type="button";b.onclick=function(){
+    if(mlock||b.classList.contains("done")||b===msel)return;
+    if(!miv)miv=setInterval(function(){mt++;document.getElementById("mtime").textContent=fmt(mt)},1000);
+    if(!msel){msel=b;b.classList.add("sel");b.k=it.k;return}
+    b.k=it.k;
+    if(msel.k===b.k){msel.className="done";b.className="done";msel=null;mleft--;
+      if(!mleft){clearInterval(miv);miv=null;var best=parseInt(store("ielts-v-best")||"0",10);if(!best||mt<best){store("ielts-v-best",String(mt));best=mt}document.getElementById("mbest").textContent="Done in "+fmt(mt)+" · best "+fmt(best)}}
+    else{var a=msel;mlock=true;a.classList.add("miss");b.classList.add("miss");msel=null;setTimeout(function(){a.className="";b.className="";mlock=false},600)}
+  };tiles.appendChild(b)});
+}
+document.getElementById("mnew").onclick=mNew;
+
+renderT();fStart();quiz();wNext();mNew();
+
+/* PRACTICE */
+var EX=[
+{t:"1 · Rewrite with a noun",d:"Change pattern 1 into pattern 2: There was + a/an + adjective + noun + in… Then check.",k:"rv",q:[
+["Sales rose sharply.","There was a sharp rise in sales."],
+["Prices fell slightly.","There was a slight fall in prices."],
+["The number of users increased steadily.","There was a steady increase in the number of users."],
+["Profits dropped significantly.","There was a significant drop in profits."],
+["Bus use declined gradually.","There was a gradual decline in bus use."],
+["Exports grew rapidly.","There was rapid growth in exports. (growth is uncountable, so no article)"],
+["Costs rose steeply.","There was a steep rise in costs."],
+["Unemployment decreased considerably.","There was a considerable decrease in unemployment."]]},
+{t:"2 · to, by, at, of or in?",d:"Choose the correct preposition.",k:"mc",q:[
+["Sales rose from 100 ___ 300.",["to","by","at"],0,"from … to = the final number"],
+["Prices went up ___ 10%. (10 → 11)",["to","by","of"],1,"by = the size of the change"],
+["The rate stood ___ 8%.",["at","in","by"],0,"stand at = be on a level"],
+["There was a rise ___ 10%.",["by","to","of"],2,"a rise of + number"],
+["There was a sharp fall ___ car sales.",["of","in","at"],1,"a fall in + what changed"],
+["Sales peaked ___ 90 units.",["at","to","by"],0,"peak at"],
+["It reached a low ___ 5%.",["in","of","by"],1,"a low of + number"],
+["Prices levelled off ___ $5.",["at","of","to"],0,"level off at"]]},
+{t:"3 · How big is the change?",d:"Choose the adverb that fits the numbers.",k:"mc",q:[
+["10% → 11%",["slightly","sharply","steeply"],0,"a very small change"],
+["100 → 400 in one year",["gradually","sharply","moderately"],1,"a big and fast change"],
+["20, 25, 30, 35, 40 (the same step every year)",["steadily","rapidly","slightly"],0,"regular, even growth"],
+["50 → 48 over ten years",["steeply","substantially","slowly"],2,"small and over a long time"],
+["1,000 → 1,600",["slightly","considerably","slowly"],1,"a large change, but not sudden"],
+["80 → 20 in two months",["rapidly","moderately","gradually"],0,"fast"],
+["30 → 34 → 38 → 41 over many years",["sharply","gradually","steeply"],1,"step by step"],
+["200 → 230",["moderately","sharply","rapidly"],0,"a medium-small change"]]},
+{t:"4 · Which word fits the line?",d:"Look at the line and choose the best word.",k:"mc",q:[
+[spark("upfast")+"Sales ___ in 2010.",["soared","dipped","levelled off"],0,"a fast rise"],
+[spark("downfast")+"Prices ___ in May.",["climbed","plummeted","remained stable"],1,"a fast fall"],
+[spark("plateau")+"After a rise, sales ___.",["plunged","fluctuated","levelled off"],2,"a rise, then flat"],
+[spark("fluct")+"Oil prices ___ all year.",["fluctuated","doubled","stood at $5"],0,"up and down"],
+[spark("peak")+"Sales ___ at 90.",["hit a low","peaked","dipped"],1,"the highest point"],
+[spark("dip")+"There was a ___ in March.",["dip","surge","boom"],0,"a small fall, then back"],
+[spark("flat")+"The rate ___ unchanged.",["rocketed","remained","slumped"],1,"no change"],
+[spark("low")+"It ___ in May.",["reached a high","jumped","hit its lowest point"],2,"the lowest point"]]},
+{t:"5 · Strong or soft?",d:"Choose the meaning of each word.",k:"mc",q:[
+["soar",["rise very quickly","fall a little","stay the same"],0,"злетіти"],
+["dip",["a big rise","a small, short fall","no change"],1,"невеликий спад"],
+["plummet",["fall very quickly","rise slowly","go up and down"],0,"різко впасти"],
+["plateau",["the lowest point","a sudden jump","stop rising and stay level"],2,"вийти на плато"],
+["surge",["a slow decline","a sudden strong rise","a stable period"],1,"різкий сплеск"],
+["slump",["a sharp fall","a small rise","a peak"],0,"різкий занепад"],
+["volatile",["always rising","changing a lot and often","completely stable"],1,"мінливий"],
+["treble",["become three times bigger","become two times bigger","become smaller"],0,"потроїтися"]]}
+];
+boot(EX,"ielts-v-");
+
+</script>
+</body>
+</html>
