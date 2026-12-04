@@ -306,5 +306,8 @@ document.getElementById("cuestop").onclick=function(){stopCue();cs.textContent="
 document.getElementById("cuenext").onclick=function(){stopCue();ci=(ci+1)%CARDS.length;showCard();ct.textContent="01:00";cs.textContent="Ready"};
 
 </script>
+<script>
+if(window.parent!==window){try{document.documentElement.classList.add("framed");document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(/^[a-z-]+\.html$/.test(h)){e.preventDefault();window.parent.postMessage({go:h},"*")}})}catch(e){}}
+</script>
 </body>
 </html>

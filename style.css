@@ -200,3 +200,7 @@ details.tr p{margin:6px 0 0;max-width:none}
 .site a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
 .site a.brand{font:800 17px var(--disp);border:0;background:none;padding-left:0;margin-right:6px}
 h2{scroll-margin-top:112px}
+.framed .site{display:none}
+.framed .top nav{padding-top:8px}
+.framed .top:not(:has(nav)){display:none}
+.framed h2{scroll-margin-top:64px}

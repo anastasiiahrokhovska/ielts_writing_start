@@ -53,5 +53,8 @@
 <li><b>Tick the homework on each page</b>Your progress is saved in this browser.</li>
 </ol>
 </main>
+<script>
+if(window.parent!==window){try{document.documentElement.classList.add("framed");document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(/^[a-z-]+\.html$/.test(h)){e.preventDefault();window.parent.postMessage({go:h},"*")}})}catch(e){}}
+</script>
 </body>
 </html>
