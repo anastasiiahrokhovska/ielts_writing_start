@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DET Reading: тренування</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">DET Start</a><a href="reading.html" aria-current="page">📖 Reading workout</a><a href="writing.html">✍️ Writing</a></div><nav aria-label="Lesson sections">
+<a href="#overview">🗺️ The four tasks</a><a href="#select">⚡ Read and Select</a><a href="#blanks">✏️ Fill in the Blanks</a><a href="#complete">🧩 Read and Complete</a><a href="#interactive">📖 Interactive Reading</a><a href="#practice">🏋️ Skill builders</a><a href="#write">✍️ Read, then write</a><a href="#log">🔍 Mistake log</a><a href="#resources">🌐 Resources</a><a href="#homework">🏠 Homework</a>
+</nav></div>
+<main>
+<header class="hero">
+<span class="eyebrow">Duolingo English Test · Reading</span>
+<h1>Read fast. <mark>Spell right.</mark> Prove it.</h1>
+<p class="lead" style="margin-top:18px">A full reading workout in the real DET format: timed drills for every reading task, two Interactive Reading sets and six skill builders.</p>
+<div class="bento">
+<div class="big"><b>5 s</b><span>per word in Read and Select</span></div>
+<div><b>20 s</b><span>per sentence in Fill in the Blanks</span></div>
+<div><b>3 min</b><span>per passage in Read and Complete</span></div>
+<div><b>7–8 min</b><span>for six Interactive Reading questions</span></div>
+</div>
+</header>
+
+<h2 id="overview">🗺️ The four reading tasks</h2>
+<p class="lead">All four tasks count towards your Reading subscore. The first three are short and fast. The last one is a longer passage.</p>
+<div class="types1">
+<div class="t1"><span class="tag">15–18 words · 5 s each</span><b>Read and Select</b><span class="k">You see one word. Is it a real English word? Yes or No.</span><span class="k"><b>Scoring:</b> right or wrong. No answer in 5 seconds is wrong.</span></div>
+<div class="t1"><span class="tag">6–9 sentences · 20 s each</span><b>Fill in the Blanks</b><span class="k">A sentence has one unfinished word. Type the missing letters.</span><span class="k"><b>Scoring:</b> right or wrong. Spelling must be correct.</span></div>
+<div class="t1"><span class="tag">3–6 passages · 3 min each</span><b>Read and Complete</b><span class="k">A paragraph has several unfinished words. Type their endings.</span><span class="k"><b>Scoring:</b> each word is scored separately.</span></div>
+<div class="t1"><span class="tag">2–3 passages · 7 or 8 min</span><b>Interactive Reading</b><span class="k">Six questions about one passage, one at a time. You cannot go back.</span><span class="k"><b>Scoring:</b> right or wrong. Highlight questions give partial credit.</span></div>
+</div>
+<div class="tip">💡 Three of the four tasks check spelling. Reading on the DET is also a writing test for your fingers.</div>
+
+<h2 id="select">⚡ Drill 1 · Read and Select</h2>
+<p class="lead">Fake words look real. Say the word silently. If you have never seen it, press No.</p>
+<ol class="struct">
+<li><b>Trust your first reaction</b>You have five seconds. There is no time to analyse.</li>
+<li><b>Watch for misspellings</b><i>“goverment” and “necessery” are not words. One wrong letter makes it fake.</i></li>
+<li><b>Never leave it empty</b>No answer counts as wrong, so always press something.</li>
+</ol>
+<div class="drill" id="rs">
+<h3>18 words, 5 seconds each</h3>
+<p class="mute small">Press Start. For every word choose Yes (real) or No (fake).</p>
+<div id="rsbox"></div>
+</div>
+
+<h2 id="blanks">✏️ Drill 2 · Fill in the Blanks</h2>
+<p class="lead">Read the whole sentence first. Decide the part of speech, then finish the word.</p>
+<ol class="struct">
+<li><b>Find the grammar</b>Is the gap a noun, verb, adjective or adverb?<i>“reduce stress sign______” → after a verb you need an adverb → significantly</i></li>
+<li><b>Check the ending</b>-ed, -ing, -s, -ly, -tion: the ending carries the grammar.</li>
+<li><b>Type and move on</b>Twenty seconds is short. A guess is better than an empty gap.</li>
+</ol>
+<div class="drill" id="fb">
+<h3>9 sentences, 20 seconds each</h3>
+<p class="mute small">Type the missing letters (or the whole word) and press Enter.</p>
+<div id="fbbox"></div>
+</div>
+
+<h2 id="complete">🧩 Drill 3 · Read and Complete</h2>
+<p class="lead">The first and last sentences are always complete. Read them first: they tell you the topic.</p>
+<ol class="struct">
+<li><b>Read the whole paragraph once (30 seconds)</b>Do not type yet. Understand the story.</li>
+<li><b>Fill the easy words first</b>Small grammar words (the, with, into) are quick points.</li>
+<li><b>Return to the hard ones</b>Use the sentence around the gap. Never leave a gap empty.</li>
+<li><b>Last 20 seconds: check spelling and endings</b><i>discovered, not discoverd · memories, not memorys</i></li>
+</ol>
+<div class="chips" id="ctabs" role="group" aria-label="Choose a passage"></div>
+<div class="drill" id="ct"></div>
+<style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}</style>
+
+<h2 id="interactive">📖 Drill 4 · Interactive Reading</h2>
+<p class="lead">One passage, six questions, always in this order. Learn the order and you will never be surprised.</p>
+<ol class="struct">
+<li><b>Complete the Sentences</b>You see the first half with gaps. Choose the best word for each gap.<i>Read the full sentence before you choose.</i></li>
+<li><b>Complete the Passage</b>Choose the sentence that connects the two halves.<i>Look at the linking word: However, For example, As a result.</i></li>
+<li><b>Highlight the Answer (twice)</b>Find the sentence in the text that answers the question.<i>Scan for the keyword or its synonym. Highlight only what answers the question.</i></li>
+<li><b>Identify the Idea</b>Choose the main idea of the whole passage.<i>Wrong options are details or are not in the text.</i></li>
+<li><b>Title the Passage</b>Choose the best title.<i>It must cover the whole text, not one paragraph.</i></li>
+</ol>
+<div class="tip">💡 Time plan for 7 minutes: gaps 2 min · missing sentence 1 min · two highlights 2 min · idea and title 1 min each.</div>
+<div id="irwrap"></div>
+
+<h2 id="practice">🏋️ Skill builders</h2>
+<p class="lead">Six exercises that train exactly what the reading tasks check: word forms, small grammar words, spelling, main ideas, reference and meaning from context.</p>
+<div id="exwrap"></div>
+
+<h2 id="write">✍️ Bonus · Read, then write</h2>
+<p class="lead">Writing a short summary is the fastest way to check if you really understood a text. It also trains you for the writing tasks.</p>
+<div class="card">
+<p><b>Task 1.</b> Summarise the passage about city trees in three sentences. Do not copy sentences from the text.</p>
+<div id="w1bar"></div>
+<textarea id="sum1" rows="5" placeholder="Write your summary here..." aria-label="Summary 1"></textarea>
+<p class="small mute" style="margin:6px 0 0"><span id="sum1c">0</span> words · aim for 40–60</p>
+<details class="tr"><summary>Show a model summary</summary><p>Trees improve city life because they cool the streets, clean the air and reduce flooding. However, many newly planted trees die because nobody waters them. Some cities now ask residents to look after a tree, and this approach is helping more trees to survive.</p></details>
+</div>
+<div class="card">
+<p><b>Task 2.</b> Retell Daniel's story in three or four sentences. Use past tenses and at least two linking words (however, so, finally).</p>
+<div id="w2bar"></div>
+<textarea id="sum2" rows="5" placeholder="Write your summary here..." aria-label="Summary 2"></textarea>
+<p class="small mute" style="margin:6px 0 0"><span id="sum2c">0</span> words · aim for 40–60</p>
+<details class="tr"><summary>Show a model summary</summary><p>Daniel was travelling to a job interview when he realised that he had taken the wrong train. However, he stayed calm and phoned the company to explain. The manager was understanding, so they held the interview by video call from the next station. Finally, Daniel was offered the job two days later.</p></details>
+</div>
+
+<h2 id="log">🔍 Mistake log</h2>
+<p class="lead">After the drills, write down what went wrong. On the DET most reading mistakes come from the same few causes.</p>
+<div class="pens">
+<div><b><span class="sw" style="background:var(--c1)">S</span> Spelling</b>I knew the word but typed it wrong.</div>
+<div><b><span class="sw" style="background:var(--c2)">F</span> Form</b>Right word, wrong ending (-ed, -s, -ly).</div>
+<div><b><span class="sw" style="background:var(--c3)">V</span> Vocabulary</b>I did not know the word.</div>
+<div><b><span class="sw" style="background:var(--pen)">T</span> Time</b>I knew it but was too slow.</div>
+<div><b><span class="sw" style="background:var(--acc-soft)">R</span> Reading</b>I did not read the whole sentence.</div>
+</div>
+<div class="card sheet" style="margin-top:14px">
+<label for="g1">1. My scores: Read and Select · Fill in the Blanks · Read and Complete</label><textarea id="g1" rows="2"></textarea>
+<label for="g2">2. Words I spelled wrong (write them correctly three times)</label><textarea id="g2" rows="2"></textarea>
+<label for="g3">3. Words with the wrong ending</label><textarea id="g3" rows="2"></textarea>
+<label for="g4">4. New words I did not know, with translations</label><textarea id="g4" rows="2"></textarea>
+<label for="g5">5. Interactive Reading: which question type was hardest, and why?</label><textarea id="g5" rows="2"></textarea>
+<label for="g6">6. Where did I lose time?</label><textarea id="g6" rows="2"></textarea>
+<label for="g7">7. One thing I will do differently next time</label><textarea id="g7" rows="2"></textarea>
+</div>
+
+<h2 id="resources">🌐 Official practice</h2>
+<div class="res">
+<a href="https://englishtest-static.duolingo.com/media/resources/Questions%20Guide%202026.pdf"><small>Official · PDF</small><b>DET Question Guide 2026</b><span>Every question type with time limits, scoring and tips.</span></a>
+<a href="https://englishtest.duolingo.com/"><small>Official · free</small><b>Duolingo English Test practice</b><span>The free practice test on the official site uses the real question format.</span></a>
+<a href="https://englishtest-static.duolingo.com/media/resources/DET_Scoring%20Guide%20for%20Teachers%20(2026).pdf"><small>Official · PDF</small><b>DET Scoring Guide 2026</b><span>How each task is scored, with sample answers from real test takers.</span></a>
+<a href="https://www.timeshighereducation.com/student/blogs/duolingo-english-test-fill-in-the-blanks-read-and-complete"><small>Guide</small><b>Fill in the Blanks and Read and Complete</b><span>How the two tasks differ and how to practise them.</span></a>
+<a href="https://www.mastersportal.com/articles/3700/duolingo-english-test-interactive-reading.html"><small>Guide</small><b>Interactive Reading explained</b><span>The six questions and how to manage the shared time.</span></a>
+</div>
+
+<h2 id="homework">🏠 Homework</h2>
+<div class="card hw" id="hw">
+<label><input type="checkbox" id="hw0">Do Read and Select three times. Aim for 16 out of 18.</label>
+<label><input type="checkbox" id="hw1">Do Fill in the Blanks twice. Aim for 8 out of 9.</label>
+<label><input type="checkbox" id="hw2">Do all three Read and Complete passages with the 3-minute timer.</label>
+<label><input type="checkbox" id="hw3">Do both Interactive Reading sets with the timer. Write down your time.</label>
+<label><input type="checkbox" id="hw4">Do skill builders 1–3 (word forms, small words, spelling).</label>
+<label><input type="checkbox" id="hw5">Do skill builders 4–6 (main idea, reference, context).</label>
+<label><input type="checkbox" id="hw6">Write both summaries in “Read, then write” and send them.</label>
+<label><input type="checkbox" id="hw7">Fill in the mistake log and take the official free practice test.</label>
+</div>
+</main>
+<script src="common.js"></script>
+<script>
+
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- READ AND SELECT ---------- */
+var REAL=["reluctant","thorough","plausible","meadow","diligent","obsolete","vivid","scarce","cautious","abundant","harvest","tolerate","persuade","genuine","mischief","shoulder","enormous","fluctuate","scarcely","discretion","nervous","novelty","splendid","tremble","glimmer","venture","borrow","strenuous","widow","necessary","government","meticulous","hinder","resemble","vague","wander","yield","sturdy","obscure","drought"];
+var FAKE=["glimber","thorrow","plendid","rescant","movelty","blenture","carefoul","frandle","dispretion","norvous","trimbly","enormeous","fluctant","sarcely","wendow","obsolite","diligant","vividous","cautient","abundous","meadle","harvesk","tolerand","persuave","genuent","mischeef","sholder","quastion","necessery","goverment"];
+(function(){
+  var box=document.getElementById("rsbox"),list,i,score,wrong,iv,tick;
+  function start(){list=shuf(shuf(REAL).slice(0,10).map(function(w){return [w,true]}).concat(shuf(FAKE).slice(0,8).map(function(w){return [w,false]})));i=0;score=0;wrong=[];next()}
+  function next(){
+    clearInterval(iv);
+    if(i>=list.length){
+      box.innerHTML="<div class='bigword'>"+score+" / "+list.length+"</div>";
+      if(wrong.length)box.appendChild(el("p","res2","<b>Check these:</b> "+wrong.map(function(w){return w[0]+" — "+(w[1]?"real word":"fake")}).join(" · ")));
+      var b=el("button","primary","Try again with new words");b.type="button";b.onclick=start;box.appendChild(b);return}
+    var w=list[i];box.innerHTML="";
+    box.appendChild(el("span","meter","Word "+(i+1)+" of "+list.length+" · score "+score));
+    box.appendChild(el("div","bigword",w[0]));
+    var bar=el("div","bar5","<i></i>");box.appendChild(bar);
+    var yn=el("div","yn"),y=el("button","primary","✓ Yes, real"),n=el("button",null,"✗ No, fake");y.type=n.type="button";
+    function ans(v){clearInterval(iv);if(v===w[1])score++;else wrong.push(w);i++;next()}
+    y.onclick=function(){ans(true)};n.onclick=function(){ans(false)};yn.appendChild(y);yn.appendChild(n);box.appendChild(yn);
+    tick=50;iv=setInterval(function(){tick--;bar.firstChild.style.transform="scaleX("+(tick/50)+")";if(tick<=0)ans(null)},100);
+  }
+  var s=el("button","play","▶ Start");s.type="button";s.onclick=start;box.appendChild(s);
+})();
+
+/* ---------- FILL IN THE BLANKS ---------- */
+var FIB=[
+["The scientist recorded the res","ults"," carefully.",["results"]],
+["She was rel","uctant"," to share her opinion in front of the class.",["reluctant"]],
+["The company plans to exp","and"," into three new markets next year.",["expand"]],
+["Heavy rain caused ser","ious"," damage to the roads.",["serious"]],
+["He gave a very conv","incing"," argument, and everyone agreed.",["convincing"]],
+["The museum is tem","porarily"," closed for repairs.",["temporarily"]],
+["Regular exercise can sign","ificantly"," reduce stress.",["significantly"]],
+["We need to find a sol","ution"," before the deadline.",["solution"]],
+["The instructions were so comp","licated"," that nobody understood them.",["complicated","complex"]],
+["Many birds mig","rate"," south when the weather gets cold.",["migrate"]],
+["Her exp","erience"," abroad helped her find a better job.",["experience"]],
+["The teacher enc","ouraged"," the students to ask questions.",["encouraged"]],
+["Prices have inc","reased"," sharply since last year.",["increased"]],
+["It is ess","ential"," to drink enough water in hot weather.",["essential"]],
+["The two brothers look sim","ilar",", but their characters are different.",["similar"]],
+["He apol","ogised"," for arriving late.",["apologised","apologized"]],
+["The bridge was bu","ilt"," more than a century ago.",["built"]],
+["Tourism is the main sou","rce"," of income for the island.",["source"]]
+];
+(function(){
+  var box=document.getElementById("fbbox"),list,i,score,wrong,iv,left;
+  function start(){list=shuf(FIB).slice(0,9);i=0;score=0;wrong=[];next()}
+  function next(){
+    clearInterval(iv);
+    if(i>=list.length){
+      box.innerHTML="<div class='bigword'>"+score+" / "+list.length+"</div>";
+      if(wrong.length)box.appendChild(el("p","res2","<b>Write these again:</b> "+wrong.map(function(q){return q[3][0]}).join(" · ")));
+      var b=el("button","primary","Try again with new sentences");b.type="button";b.onclick=start;box.appendChild(b);return}
+    var q=list[i];box.innerHTML="";left=20;
+    var pill=el("span","pill","00:20");
+    var ml=el("div","meterline");ml.appendChild(el("span","meter","Sentence "+(i+1)+" of "+list.length+" · score "+score));ml.appendChild(pill);box.appendChild(ml);
+    var p=el("div","fib",q[0].replace(/(\S+)$/,"<b class='pfx'>$1</b>"));
+    var inp=el("input");inp.type="text";inp.id="fbin";inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","off");inp.setAttribute("aria-label","Missing letters");inp.style.width=(q[1].length+2)+"ch";
+    p.appendChild(inp);p.appendChild(document.createTextNode(q[2]));box.appendChild(p);
+    var fb=el("div","fb","");box.appendChild(fb);
+    var done=false,pfx=q[0].split(" ").pop();
+    function check(){
+      if(done)return;done=true;clearInterval(iv);
+      var v=norm(inp.value),ok=q[3].some(function(a){return v===a||pfx.toLowerCase()+v===a});
+      inp.className=ok?"ok":"no";inp.disabled=true;if(ok)score++;else wrong.push(q);
+      fb.innerHTML=(ok?"✓ ":"✗ ")+"<b>"+q[3][0]+"</b>";
+      var nx=el("button","primary",i+1<list.length?"Next →":"See result");nx.type="button";nx.style.marginTop="10px";nx.onclick=function(){i++;next()};box.appendChild(nx);nx.focus();
+    }
+    inp.onkeydown=function(e){if(e.key==="Enter")check()};
+    var ck=el("button",null,"Check");ck.type="button";ck.onclick=check;box.appendChild(ck);
+    try{inp.focus({preventScroll:true})}catch(e){}
+    iv=setInterval(function(){left--;pill.textContent=fmtT(Math.max(left,0));if(left<=0){pill.classList.add("over");check()}},1000);
+  }
+  var s=el("button","play","▶ Start");s.type="button";s.onclick=start;box.appendChild(s);
+})();
+
+/* ---------- READ AND COMPLETE ---------- */
+var CT=[
+["Why We Need Sleep","Sleep is one of the most important parts of a healthy life. Scientists have dis[covered] that the brain stays very act[ive] while we rest. During the ni[ght], it sorts new infor[mation] and stores useful mem[ories]. People who sleep too lit[tle] often find it har[der] to concentrate the next d[ay]. They also make more mis[takes] and feel more str[essed] at work. For this reason, doctors recommend at least seven hours of sleep for adults."],
+["The Old Library","When Maria moved to the small town, she knew nobody there. One rai[ny] afternoon she walked in[to] the old library on the main squ[are]. The building was qui[et] and smelled of old pa[per]. A friendly libr[arian] showed her the shelves and inv[ited] her to a weekly book cl[ub]. Maria was ner[vous] at first, but she dec[ided] to go. A month later, the library had become her favourite place in town."],
+["Bicycles in the City","Many cities are trying to reduce traffic and pollution. One pop[ular] solution is to build sep[arate] lanes for bicycles. These lanes make cyc[ling] safer and enc[ourage] more people to leave their cars at ho[me]. Some gover[nments] also offer fin[ancial] support to people who buy electric bikes. As a res[ult], the number of cyclists has inc[reased] in many European cap[itals]. However, experts say that good public transport is still necessary for longer journeys."]
+];
+(function(){
+  var box=document.getElementById("ct"),tabs=document.getElementById("ctabs"),cur=0;
+  function draw(){
+    tabs.innerHTML="";CT.forEach(function(c,k){var b=el("button",null,"Passage "+(k+1)+": "+c[0]);b.type="button";b.setAttribute("aria-pressed",k===cur);b.onclick=function(){cur=k;draw()};tabs.appendChild(b)});
+    box.innerHTML="";box.appendChild(el("h3",null,CT[cur][0]));
+    var res=el("div","fb","");
+    box.appendChild(timerBar(180,"Real test time: 3 minutes",function(){check()}));
+    var n=0,html=CT[cur][1].replace(/(\w+)\[(\w+)\]/g,function(m,p,s){n++;return "<b class='pfx'>"+p+"</b><input type='text' id='ct"+cur+"_"+n+"' data-a='"+s+"' data-p='"+p+"' style='width:"+(s.length+1.5)+"ch' autocomplete='off' autocapitalize='off' spellcheck='false' aria-label='Gap "+n+"'>"});
+    var p=el("p","ctext",html);box.appendChild(p);
+    function check(){var ok=0,ins=p.querySelectorAll("input");Array.prototype.forEach.call(ins,function(inp){var v=norm(inp.value),a=inp.dataset.a,good=v===a||v===(inp.dataset.p+a).toLowerCase();inp.className=good?"ok":"no";if(good)ok++;else inp.title="Answer: "+inp.dataset.p+a});
+      var miss=Array.prototype.filter.call(ins,function(x){return x.className==="no"}).map(function(x){return x.dataset.p+x.dataset.a});
+      res.innerHTML="<b>"+ok+" / "+ins.length+"</b>"+(miss.length?" · Correct words: "+miss.join(", "):" · Perfect!")}
+    var ck=el("button","primary","Check");ck.type="button";ck.onclick=check;
+    var rs=el("button",null,"Clear");rs.type="button";rs.style.marginLeft="8px";rs.onclick=draw;
+    box.appendChild(ck);box.appendChild(rs);box.appendChild(res);
+  }
+  draw();
+})();
+
+/* ---------- INTERACTIVE READING + SKILL BUILDERS ---------- */
+var T1a="Trees do much more for a city than make it look attractive. On hot summer days, their leaves <b>(1) ____</b> shade and cool the air around them. A street with large trees can be several degrees <b>(2) ____</b> than a street without them. Trees also <b>(3) ____</b> dust and harmful gases, so the air becomes <b>(4) ____</b>. In addition, their roots take in rainwater and <b>(5) ____</b> the risk of flooding. For these <b>(6) ____</b>, many city governments have started to <b>(7) ____</b> thousands of new trees every <b>(8) ____</b>.";
+var T1b="Young trees need regular watering for the first three years, and many die when nobody takes care of them. In some cities, up to a third of new street trees do not survive. To solve this problem, several councils now ask local residents to “adopt” a tree near their home. Volunteers water it in dry weather and report any damage. Early results are encouraging: in neighbourhoods with volunteer programmes, far more young trees reach adulthood.";
+var T1full="Trees do much more for a city than make it look attractive. On hot summer days, their leaves provide shade and cool the air around them. A street with large trees can be several degrees cooler than a street without them. Trees also absorb dust and harmful gases, so the air becomes cleaner. In addition, their roots take in rainwater and reduce the risk of flooding. For these reasons, many city governments have started to plant thousands of new trees every year. <b>However, planting a tree is only the beginning.</b> "+T1b;
+var T2a="Daniel had never been late for anything in his life. On the morning of his job interview, he arrived at the station twenty minutes <b>(1) ____</b> and bought a coffee. He was so busy <b>(2) ____</b> his notes that he did not <b>(3) ____</b> the sign above the platform. When the train <b>(4) ____</b> the station, he looked out of the window and felt his stomach <b>(5) ____</b>. The fields outside were completely <b>(6) ____</b>. He had <b>(7) ____</b> the wrong train, and the next stop was forty minutes <b>(8) ____</b>.";
+var T2b="The manager who answered listened to his explanation and laughed kindly. She told him that the same thing had happened to her on her first day. They agreed to hold the interview by video call from the next station. Daniel sat on a cold bench, opened his laptop and answered every question as calmly as he could. Two days later, he received an email offering him the job.";
+var T2full="Daniel had never been late for anything in his life. On the morning of his job interview, he arrived at the station twenty minutes early and bought a coffee. He was so busy reading his notes that he did not notice the sign above the platform. When the train left the station, he looked out of the window and felt his stomach drop. The fields outside were completely unfamiliar. He had boarded the wrong train, and the next stop was forty minutes away. <b>Instead of panicking, he took out his phone and called the company.</b> "+T2b;
+function irPre(a,b){return "<p>"+a+"</p><p><b>[ missing sentence ]</b></p><p>"+b+"</p>"}
+var IR=[
+{t:"Set 1 · Informational text",d:"Questions 1–8: choose the word for each gap. Then answer questions 9–13 about the whole passage.",k:"mc",timer:420,pre:irPre(T1a,T1b),full:T1full,q:[
+["Gap 1",["provide","prevent","remove"],0,"leaves provide shade"],
+["Gap 2",["warmer","cooler","louder"],1,"shade makes the street cooler"],
+["Gap 3",["produce","avoid","absorb"],2,"absorb = take in"],
+["Gap 4",["cleaner","thicker","drier"],0,"less dust and gas → cleaner air"],
+["Gap 5",["raise","reduce","cause"],1,"roots take in water → less flooding"],
+["Gap 6",["results","rules","reasons"],2,"For these reasons = because of all this"],
+["Gap 7",["plant","cut","sell"],0,"plant new trees"],
+["Gap 8",["place","year","tree"],1,"every year"],
+["Complete the Passage: which sentence is missing?",["For example, trees are popular with tourists.","However, planting a tree is only the beginning.","As a result, summers are getting hotter.","Moreover, old trees are often cut down for wood."],1,"The second half is about a problem after planting, so you need a contrast: However."],
+["Highlight the Answer: why do many young trees die?",["In some cities, up to a third of new street trees do not survive.","Young trees need regular watering for the first three years, and many die when nobody takes care of them.","Volunteers water it in dry weather and report any damage."],1,"Only this sentence gives the reason: nobody takes care of them."],
+["Highlight the Answer: what shows that volunteer programmes work?",["To solve this problem, several councils now ask local residents to “adopt” a tree near their home.","Volunteers water it in dry weather and report any damage.","Early results are encouraging: in neighbourhoods with volunteer programmes, far more young trees reach adulthood."],2,"This sentence gives the result."],
+["Identify the Idea: what is the main idea?",["City trees are beautiful and attract visitors.","Trees are useful for cities, but they need care, and residents can help them survive.","Cities should stop planting trees because most of them die.","Volunteers are paid to water young trees."],1,"It covers both halves: benefits and the care problem."],
+["Title the Passage",["The History of City Parks","How to Water Your Garden","More Than Decoration: Keeping City Trees Alive","Why Summers Are Getting Hotter"],2,"It covers benefits (more than decoration) and survival."]]},
+{t:"Set 2 · Story",d:"Questions 1–8: choose the word for each gap. Then answer questions 9–13 about the whole passage.",k:"mc",timer:480,pre:irPre(T2a,T2b),full:T2full,q:[
+["Gap 1",["late","early","ago"],1,"He is never late, so he arrived early."],
+["Gap 2",["reading","losing","selling"],0,"busy reading his notes"],
+["Gap 3",["write","notice","paint"],1,"did not notice the sign"],
+["Gap 4",["built","missed","left"],2,"the train left the station"],
+["Gap 5",["drop","smile","grow"],0,"felt his stomach drop = sudden fear"],
+["Gap 6",["expensive","unfamiliar","crowded"],1,"He did not recognise the fields."],
+["Gap 7",["driven","repaired","boarded"],2,"board a train = get on"],
+["Gap 8",["away","long","before"],0,"forty minutes away"],
+["Complete the Passage: which sentence is missing?",["He had always wanted to travel by plane.","The coffee at the station was surprisingly good.","Instead of panicking, he took out his phone and called the company.","Therefore, he decided to buy a new suit."],2,"The next sentence starts with “The manager who answered”, so he must have called."],
+["Highlight the Answer: what shows that the manager understood his situation?",["The manager who answered listened to his explanation and laughed kindly.","She told him that the same thing had happened to her on her first day.","Two days later, he received an email offering him the job."],1,"She had the same experience, so she understood."],
+["Highlight the Answer: how did the interview finally take place?",["They agreed to hold the interview by video call from the next station.","Daniel sat on a cold bench, opened his laptop and answered every question as calmly as he could.","On the morning of his job interview, he arrived at the station twenty minutes early and bought a coffee."],0,"by video call from the next station"],
+["Identify the Idea: what is the main idea?",["Trains are often late, so it is better to drive.","Daniel lost the job because he took the wrong train.","A mistake on the way to an interview ended well because Daniel stayed calm and was honest.","Managers do not like video interviews."],2,"It covers the problem, his reaction and the result."],
+["Title the Passage",["The Wrong Train to the Right Job","A Guide to Railway Stations","Daniel's Favourite Coffee","How to Write Interview Notes"],0,"It covers the mistake and the happy ending."]]}
+];
+var EX=IR.concat([
+{t:"Skill 1 · Word forms",d:"Type the correct form of the word in brackets. This is what Fill in the Blanks and Read and Complete check.",k:"in",q:[
+["The city has a serious (pollute) ______ problem.",["pollution"]],
+["She gave a very (convince) ______ presentation.",["convincing"]],
+["The results were (surprise) ______ good.",["surprisingly"]],
+["There has been rapid (grow) ______ in online shopping.",["growth"]],
+["His (decide) ______ to leave surprised everyone.",["decision"]],
+["The new law is highly (controversy) ______.",["controversial"]],
+["We need a more (rely) ______ internet connection.",["reliable"]],
+["Many (science) ______ study climate change.",["scientists"]],
+["The instructions were (clear) ______ explained.",["clearly"]],
+["Regular practice leads to (improve) ______.",["improvement"]]]},
+{t:"Skill 2 · Small words",d:"Unfinished words are often short grammar words. Choose the correct one.",k:"mc",q:[
+["She is interested ___ modern art.",["in","on","at"],0,"interested in"],
+["The meeting was cancelled ___ of the storm.",["despite","because","although"],1,"because of + noun"],
+["He has lived here ___ 2019.",["for","from","since"],2,"since + a point in time"],
+["___ it was raining, they went for a walk.",["Although","Because","Despite"],0,"Although + clause"],
+["The results depend ___ the weather.",["of","on","from"],1,"depend on"],
+["This is the town ___ I was born.",["which","who","where"],2,"place → where"],
+["Neither the teacher ___ the students knew the answer.",["nor","or","and"],0,"neither … nor"],
+["She succeeded ___ passing the exam.",["on","in","to"],1,"succeed in + -ing"],
+["There isn't ___ milk left.",["many","few","much"],2,"uncountable → much"],
+["He worked hard; ___, he failed the test.",["however","therefore","because"],0,"contrast → however"]]},
+{t:"Skill 3 · Spelling traps",d:"Choose the correct spelling. These words appear often and are easy to get wrong.",k:"mc",q:[
+["розміщувати",["accomodate","accommodate","acommodate"],1,"accommodate: double c, double m"],
+["безумовно",["definitely","definately","definitly"],0,"definitely"],
+["окремий",["seperate","separete","separate"],2,"separate"],
+["необхідний",["necessary","neccessary","necesary"],0,"necessary: one c, double s"],
+["довкілля",["enviroment","environment","environmant"],1,"environment"],
+["уряд",["goverment","governmant","government"],2,"government"],
+["сталося",["occurred","occured","ocurred"],0,"occurred: double c, double r"],
+["отримувати",["recieve","receive","receeve"],1,"receive: e before i after c"],
+["успішний",["succesful","successfull","successful"],2,"successful"],
+["початок",["begining","beginning","beggining"],1,"beginning: double n"]]},
+{t:"Skill 4 · Main idea",d:"Read the short text and choose its main idea.",k:"mc",q:[
+["“Remote work saves employees hours of travel each week. However, many workers say they feel lonely and miss casual conversations with colleagues.”",["Remote work has both advantages and disadvantages.","Travelling to work is expensive.","Colleagues talk too much."],0,"Both sentences together: a plus and a minus."],
+["“Honey never spoils. Jars found in ancient tombs were still safe to eat after thousands of years.”",["Ancient people loved sweets.","Honey can last for an extremely long time.","Tombs are good places to keep food."],1,"The example proves the first sentence."],
+["“The town built a new bridge last year. Since then, the journey to the hospital has been twenty minutes shorter.”",["The hospital is new.","Bridges are expensive.","The bridge has made travel faster."],2,"cause and result"],
+["“Many people believe that bats are blind. In fact, most bats can see quite well and also use sound to find food.”",["A common belief about bats is wrong.","Bats eat a lot.","Blind animals use sound."],0,"In fact = the belief is not true."],
+["“At first, nobody came to the tiny café. Then a food blogger wrote about its soup, and now there is a queue every day.”",["The café serves only soup.","One review made the café popular.","Food bloggers are always right."],1,"before and after the review"],
+["“Plastic bags are used for minutes but remain in the environment for centuries. For this reason, several countries have banned them.”",["Plastic bags are cheap.","Shops prefer paper bags.","Plastic bags cause long-term harm, so some countries ban them."],2,"problem and response"],
+["“Lena practised the piano for an hour every morning. By the end of the year, she could play pieces she had once found impossible.”",["Regular practice led to real progress.","Lena wakes up early.","Piano music is difficult."],0,"practice → progress"],
+["“The museum is free on Sundays. As a result, it is so crowded that some visitors prefer to pay and come on a weekday.”",["The museum is too expensive.","Free entry makes Sundays very busy.","Visitors dislike the museum."],1,"free → crowded"]]},
+{t:"Skill 5 · What does it refer to?",d:"Highlight questions depend on small words like it, they and this. Choose what the word in capitals refers to.",k:"mc",q:[
+["“The council planted 500 trees, but a third of THEM died.”",["the council","the trees","the residents"],1,"them = the trees"],
+["“Maria joined a book club. IT met every Thursday.”",["the book club","Maria","Thursday"],0,"it = the book club"],
+["“Daniel called the company. THIS saved his interview.”",["the company","the train","calling the company"],2,"this = the action in the sentence before"],
+["“Electric bikes are popular in cities WHERE parking is difficult.”",["bikes","cities","parking"],1,"where = in those cities"],
+["“The manager laughed because the same thing had happened to HER.”",["the manager","Daniel","the company"],0,"her = the manager"],
+["“Some students study at night. OTHERS prefer the morning.”",["other nights","other students","other mornings"],1,"others = other students"],
+["“The lake was frozen. Nobody had expected THAT in April.”",["April","the lake","the fact that the lake was frozen"],2,"that = the whole situation"],
+["“Volunteers water the trees. THEIR work is unpaid.”",["the trees'","the volunteers'","the councils'"],1,"their = the volunteers'"]]},
+{t:"Skill 6 · Meaning from context",d:"You will not know every word in the test. Use the sentence to guess the meaning.",k:"mc",q:[
+["“Water is SCARCE in the desert, so people use every drop carefully.”",["not enough","dirty","cold"],0,"scarce = мало, дефіцитний"],
+["“He was RELUCTANT to speak, but in the end he told us everything.”",["happy","unwilling","loud"],1,"reluctant = неохочий"],
+["“Tomatoes THRIVE in warm, sunny places and die in the cold.”",["grow well","become expensive","change colour"],0,"thrive = процвітати, добре рости"],
+["“The Sahara is a VAST desert that covers a third of Africa.”",["dangerous","ancient","extremely large"],2,"vast = величезний"],
+["“Typewriters became OBSOLETE when computers appeared.”",["no longer used","more popular","cheaper"],0,"obsolete = застарілий"],
+["“Heavy snow HINDERED the rescue team, and they arrived two hours late.”",["helped","made it difficult for","warned"],1,"hinder = перешкоджати"],
+["“She gave a VIVID description; I could almost see the village.”",["short","boring","clear and detailed"],2,"vivid = яскравий, живий"],
+["“Sales DECLINED after the price went up.”",["went down","doubled","stayed the same"],0,"decline = знижуватися"]]}
+]);
+/* interactive sets go into their own container, skill builders below */
+(function(){var w=document.getElementById("exwrap");w.id="exwrap_real";var ir=document.getElementById("irwrap");ir.id="exwrap";boot(IR,"det-r-ir-");ir.id="irwrap";w.id="exwrap";boot(EX.slice(2),"det-r-")})();
+
+/* ---------- READ, THEN WRITE ---------- */
+["1","2"].forEach(function(n){
+  var ta=document.getElementById("sum"+n),c=document.getElementById("sum"+n+"c");
+  ta.value=store("det-r-sum"+n)||"";c.textContent=countWords(ta.value);
+  ta.addEventListener("input",function(){c.textContent=countWords(ta.value);store("det-r-sum"+n,ta.value)});
+  document.getElementById("w"+n+"bar").appendChild(timerBar(180,"3 minutes"));
+});
+
+</script>
+<script>
+if(window.parent!==window){try{document.documentElement.classList.add("framed");document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(/^[a-z-]+\.html$/.test(h)){e.preventDefault();window.parent.postMessage({go:h},"*")}})}catch(e){}}
+</script>
+</body>
+</html>

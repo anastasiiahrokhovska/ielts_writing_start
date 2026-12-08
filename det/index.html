@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DET Start</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">DET Start</a><a href="reading.html">📖 Reading workout</a><a href="writing.html">✍️ Writing</a></div></div>
+<main>
+<style>
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:8px}
+.hub a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.hub a:hover{border-color:var(--acc)}
+.hub .em{font-size:34px;line-height:1}
+.hub b{font:800 26px/1.1 var(--disp)}
+.hub span{color:var(--mute);font-size:15px}
+.hub ul{margin:0;padding-left:18px;font-size:14.5px}
+.hub .go{margin-top:auto;font-weight:800;color:var(--acc)}
+.hub a.first{background:var(--acc);border-color:var(--acc);color:#fff}
+.hub a.first span,.hub a.first .go{color:#fff;opacity:.9}
+</style>
+<header class="hero">
+<span class="eyebrow">Duolingo English Test · preparation</span>
+<h1>Train like <mark>the real test.</mark></h1>
+<p class="lead" style="margin-top:18px">Two intensive lessons in the real DET format, with timers, instant checking, model answers and a lot of practice.</p>
+<div class="bento">
+<div class="big"><b>10–160</b><span>the DET score scale</span></div>
+<div><b>4</b><span>subscores: Reading, Writing, Listening, Speaking</span></div>
+<div><b>18</b><span>exercises with instant checking</span></div>
+<div><b>7</b><span>timed trainers in the real task format</span></div>
+</div>
+</header>
+
+<h2 id="lessons">📚 Choose a lesson</h2>
+<div class="hub">
+<a class="first" href="reading.html"><span class="em">📖</span><b>Reading workout</b><span>All four reading tasks, timed</span><ul><li>Read and Select, 5 seconds a word</li><li>Fill in the Blanks and Read and Complete</li><li>two Interactive Reading sets</li><li>six skill builders and a mistake log</li></ul><span class="go">Open lesson →</span></a>
+<a href="writing.html"><span class="em">✍️</span><b>Writing</b><span>Photo, Interactive Writing, Writing Sample</span><ul><li>how each task works and is scored</li><li>structures, phrases and marked models</li><li>photo trainer with twenty practice photos</li><li>timed trainers and ten exercises</li></ul><span class="go">Open lesson →</span></a>
+</div>
+
+<h2 id="how">🧭 How the test works</h2>
+<ol class="struct">
+<li><b>You take it online, at home</b>You need a computer, a camera, a quiet room and your ID.</li>
+<li><b>Many questions are adaptive</b>The test gets harder when you answer correctly, so difficult questions are a good sign.</li>
+<li><b>You cannot go back</b>Every question has its own timer. When time is up, the test moves on.</li>
+<li><b>Your overall score is the average of four subscores</b>Reading, Writing, Listening and Speaking, each from 10 to 160.</li>
+<li><b>The Writing Sample and Speaking Sample are shared</b>Universities that receive your score can read and watch them.</li>
+</ol>
+</main>
+<script>
+if(window.parent!==window){try{document.documentElement.classList.add("framed");document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(/^[a-z-]+\.html$/.test(h)){e.preventDefault();window.parent.postMessage({go:h},"*")}})}catch(e){}}
+</script>
+</body>
+</html>
