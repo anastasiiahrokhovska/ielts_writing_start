@@ -35,10 +35,12 @@ function timerBar(sec,label,onEnd,onStart){
   st.onclick=function(){clearInterval(iv)};
   w.appendChild(b);w.appendChild(st);w.appendChild(p);if(label)w.appendChild(el("span","small mute",label));return w}
 function countWords(t){var m=String(t).trim().match(/\S+/g);return m?m.length:0}
+var BLK={r:"Reading",w:"Writing",l:"Listening",s:"Speaking",v:"Vocabulary"};
 function boot(EX,prefix){
+  var blk=BLK[String(prefix).split("-")[1]]||"Practice";
   var wrap=document.getElementById("exwrap");
   if(wrap)EX.forEach(function(ex,xi){
-    var c=el("div","card exr"),right=0,sc=el("span","score","");
+    var c=el("div","card exr"),right=0,answered=0,sc=el("span","score","");
     var h=el("h3",null,ex.t);c.appendChild(h);c.appendChild(el("p","mute small",ex.d));
     if(ex.k!=="rv")h.appendChild(sc);
     function upd(){sc.textContent=right+" / "+ex.q.length}
@@ -55,7 +57,7 @@ function boot(EX,prefix){
         q[1].forEach(function(txt,j){var b=el("button",null,txt);b.type="button";b.onclick=function(){
           if(locked)return;locked=true;
           if(j===q[2]){b.className="ok";b.textContent="✓ "+txt;right++}else{b.className="no";b.textContent="✗ "+txt;o.children[q[2]].className="ok"}
-          fb.textContent=q[3]+(au?"  ·  Script: "+au:"");upd()};o.appendChild(b)});
+          fb.textContent=q[3]+(au?"  ·  Script: "+au:"");upd();answered++;if(answered===ex.q.length)logResult(blk,ex.t,Math.round(right/ex.q.length*100))};o.appendChild(b)});
         d.appendChild(o);d.appendChild(fb);upd();
       }else if(ex.k==="in"){
         var bx=el("div"),inp=el("input");inp.type="text";inp.id="ex"+xi+"q"+i;inp.setAttribute("aria-label","Answer "+(i+1));inp.autocomplete="off";inp.spellcheck=false;
@@ -72,12 +74,13 @@ function boot(EX,prefix){
       var chk=el("button","primary","Check");chk.type="button";chk.style.marginTop="10px";
       chk.onclick=function(){right=0;ex.q.forEach(function(q){
         var ok=q[1].some(function(a){return same(a,q.inp.value)});
-        q.inp.className=ok?"ok":"no";q.fb.textContent=ok?"✓":"✗ "+q[1][0];if(ok)right++});upd()};
+        q.inp.className=ok?"ok":"no";q.fb.textContent=ok?"✓":"✗ "+q[1][0];if(ok)right++});upd();logResult(blk,ex.t,Math.round(right/ex.q.length*100))};
       c.appendChild(chk);upd();
     }
     wrap.appendChild(c);
   });
   Array.prototype.forEach.call(document.querySelectorAll(".tog[data-target]"),function(t){
+    if(t.dataset.bound)return;t.dataset.bound="1";
     var target=document.getElementById(t.dataset.target),why=t.dataset.why?document.getElementById(t.dataset.why):null;
     t.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
       var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);target.classList.toggle("s-"+b.dataset.k,on);
@@ -85,6 +88,57 @@ function boot(EX,prefix){
   });
   Array.prototype.forEach.call(document.querySelectorAll(".sheet textarea"),function(t){t.value=store(prefix+t.id)||"";t.addEventListener("input",function(){store(prefix+t.id,t.value)})});
   Array.prototype.forEach.call(document.querySelectorAll("#hw input"),function(cb,i){cb.checked=store(prefix+"hw"+i)==="1";cb.addEventListener("change",function(){store(prefix+"hw"+i,cb.checked?"1":"0")})});
-  Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(b){b.addEventListener("click",function(){RATE=parseFloat(b.dataset.rate);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(b){if(b.dataset.bound)return;b.dataset.bound="1";b.addEventListener("click",function(){RATE=parseFloat(b.dataset.rate);
     Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(x){x.setAttribute("aria-pressed",x===b)})})});
 }
+
+/* ---------- progress log ---------- */
+function logResult(block,task,val,unit){try{var a=JSON.parse(store("det-log")||"[]");a.push({t:Date.now(),b:block,k:task,v:val,u:unit||"%"});if(a.length>500)a=a.slice(-500);store("det-log",JSON.stringify(a))}catch(e){}}
+function getLog(){try{return JSON.parse(store("det-log")||"[]")}catch(e){return []}}
+
+/* ---------- word diff (Listen and Type) ---------- */
+function toks(s){return String(s).toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(Boolean)}
+function wdiff(target,typed){
+  var T=toks(target),U=toks(typed),n=T.length,m=U.length,i,j,L=[];
+  for(i=0;i<=n;i++){L.push(new Array(m+1).fill(0))}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=T[i]===U[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var out=[],ok=0;i=0;j=0;
+  while(i<n&&j<m){
+    if(T[i]===U[j]){out.push('<span class="dok">'+T[i]+'</span>');ok++;i++;j++}
+    else if(L[i+1][j]>=L[i][j+1]){out.push('<span class="dmiss">'+T[i]+'</span>');i++}
+    else{out.push('<span class="dext">'+U[j]+'</span>');j++}
+  }
+  while(i<n){out.push('<span class="dmiss">'+T[i]+'</span>');i++}
+  while(j<m){out.push('<span class="dext">'+U[j]+'</span>');j++}
+  return {html:out.join(" "),score:n?Math.round(100*ok/Math.max(n,m)):0,ok:ok,n:n}
+}
+
+/* ---------- recorder ---------- */
+function recBox(maxSec,opt){
+  opt=opt||{};
+  var w=el("div","recbox"),b=el("button","play","● Record"),s=el("button",null,"■ Stop"),p=el("span","pill",fmtT(maxSec)),info=el("span","small mute",""),au=el("audio");
+  var mr=null,chunks=[],iv=null,t0=0,fb=false;
+  b.type="button";s.type="button";s.disabled=true;au.controls=true;au.hidden=true;
+  function tick(done){var u=Math.round((Date.now()-t0)/1000);p.textContent=fmtT(Math.max(0,maxSec-u));if(u>=maxSec)done()}
+  function finish(used){clearInterval(iv);b.disabled=false;s.disabled=true;p.textContent=fmtT(maxSec);
+    info.textContent=(fb?"Timer finished. ":"")+"You spoke for "+used+" s of "+maxSec+" s"+(used<maxSec*0.7?". Try to use more of the time.":".");
+    if(opt.onDone)opt.onDone(used)}
+  function fallback(why){fb=true;info.textContent=why;t0=Date.now();b.disabled=true;s.disabled=false;
+    var stop=function(){var used=Math.round((Date.now()-t0)/1000);s.onclick=null;finish(Math.min(used,maxSec))};
+    s.onclick=stop;iv=setInterval(function(){tick(stop)},250)}
+  b.onclick=function(){
+    au.hidden=true;info.textContent="";if(opt.onStart)opt.onStart();
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){fallback("Recording is not available here, so only the timer runs. Speak aloud.");return}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+      chunks=[];fb=false;mr=new MediaRecorder(st);
+      mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+      mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});var blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});au.src=URL.createObjectURL(blob);au.hidden=false;finish(Math.min(maxSec,Math.round((Date.now()-t0)/1000)))};
+      t0=Date.now();mr.start();b.disabled=true;s.disabled=false;
+      s.onclick=function(){if(mr&&mr.state!=="inactive")mr.stop()};
+      iv=setInterval(function(){tick(function(){if(mr&&mr.state!=="inactive")mr.stop()})},250);
+    }).catch(function(){fallback("The microphone is blocked here, so only the timer runs. Speak aloud. In your own browser tab, allow the microphone to record yourself.")});
+  };
+  w.appendChild(b);w.appendChild(s);w.appendChild(p);w.appendChild(info);w.appendChild(au);return w}
+
+/* ---------- shuffle ---------- */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}

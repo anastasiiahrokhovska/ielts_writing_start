@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DET Reading: тренування</title>
+<title>DET Reading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">DET Start</a><a href="reading.html" aria-current="page">📖 Reading workout</a><a href="writing.html">✍️ Writing</a></div><nav aria-label="Lesson sections">
+<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">DET Start</a><a href="reading.html" aria-current="page">📖 Reading</a><a href="writing.html">✍️ Writing</a><a href="listening.html">🎧 Listening</a><a href="speaking.html">🎤 Speaking</a><a href="vocab.html">📚 Vocabulary</a><a href="mock.html">🎯 Mock and tracker</a></div><nav aria-label="Lesson sections">
 <a href="#overview">🗺️ The four tasks</a><a href="#select">⚡ Read and Select</a><a href="#blanks">✏️ Fill in the Blanks</a><a href="#complete">🧩 Read and Complete</a><a href="#interactive">📖 Interactive Reading</a><a href="#practice">🏋️ Skill builders</a><a href="#write">✍️ Read, then write</a><a href="#log">🔍 Mistake log</a><a href="#resources">🌐 Resources</a><a href="#homework">🏠 Homework</a>
 </nav></div>
 <main>
@@ -160,7 +160,7 @@ var FAKE=["glimber","thorrow","plendid","rescant","movelty","blenture","carefoul
   function next(){
     clearInterval(iv);
     if(i>=list.length){
-      box.innerHTML="<div class='bigword'>"+score+" / "+list.length+"</div>";
+      logResult("Reading","Read and Select",Math.round(score/list.length*100));box.innerHTML="<div class='bigword'>"+score+" / "+list.length+"</div>";
       if(wrong.length)box.appendChild(el("p","res2","<b>Check these:</b> "+wrong.map(function(w){return w[0]+" — "+(w[1]?"real word":"fake")}).join(" · ")));
       var b=el("button","primary","Try again with new words");b.type="button";b.onclick=start;box.appendChild(b);return}
     var w=list[i];box.innerHTML="";
@@ -202,7 +202,7 @@ var FIB=[
   function next(){
     clearInterval(iv);
     if(i>=list.length){
-      box.innerHTML="<div class='bigword'>"+score+" / "+list.length+"</div>";
+      logResult("Reading","Fill in the Blanks",Math.round(score/list.length*100));box.innerHTML="<div class='bigword'>"+score+" / "+list.length+"</div>";
       if(wrong.length)box.appendChild(el("p","res2","<b>Write these again:</b> "+wrong.map(function(q){return q[3][0]}).join(" · ")));
       var b=el("button","primary","Try again with new sentences");b.type="button";b.onclick=start;box.appendChild(b);return}
     var q=list[i];box.innerHTML="";left=20;
@@ -245,7 +245,7 @@ var CT=[
     var p=el("p","ctext",html);box.appendChild(p);
     function check(){var ok=0,ins=p.querySelectorAll("input");Array.prototype.forEach.call(ins,function(inp){var v=norm(inp.value),a=inp.dataset.a,good=v===a||v===(inp.dataset.p+a).toLowerCase();inp.className=good?"ok":"no";if(good)ok++;else inp.title="Answer: "+inp.dataset.p+a});
       var miss=Array.prototype.filter.call(ins,function(x){return x.className==="no"}).map(function(x){return x.dataset.p+x.dataset.a});
-      res.innerHTML="<b>"+ok+" / "+ins.length+"</b>"+(miss.length?" · Correct words: "+miss.join(", "):" · Perfect!")}
+      logResult("Reading","Read and Complete",Math.round(ok/ins.length*100));res.innerHTML="<b>"+ok+" / "+ins.length+"</b>"+(miss.length?" · Correct words: "+miss.join(", "):" · Perfect!")}
     var ck=el("button","primary","Check");ck.type="button";ck.onclick=check;
     var rs=el("button",null,"Clear");rs.type="button";rs.style.marginLeft="8px";rs.onclick=draw;
     box.appendChild(ck);box.appendChild(rs);box.appendChild(res);
@@ -352,6 +352,27 @@ var EX=IR.concat([
 ["“Heavy snow HINDERED the rescue team, and they arrived two hours late.”",["helped","made it difficult for","warned"],1,"hinder = перешкоджати"],
 ["“She gave a VIVID description; I could almost see the village.”",["short","boring","clear and detailed"],2,"vivid = яскравий, живий"],
 ["“Sales DECLINED after the price went up.”",["went down","doubled","stayed the same"],0,"decline = знижуватися"]]}
+]);
+function QQ(p,right,wr,ex){var o=shuffle([right].concat(wr));return [p,o,o.indexOf(right),ex]}
+EX=EX.concat([
+{t:"Skill 7 · Linking words",d:"Choose the connector that fits. Reading tasks often test the logic between sentences.",k:"mc",q:[
+ QQ("The road was closed. ____, we took the train.","Therefore",["However","For example"],"result"),
+ QQ("She is very talented. ____, she works harder than anyone.","Moreover",["Therefore","Although"],"adds an idea"),
+ QQ("____ it was raining, we went for a walk.","Although",["Because","So"],"contrast inside one sentence"),
+ QQ("Many cities are crowded. ____, Tokyo has over thirty million people in its area.","For example",["Instead","Otherwise"],"example"),
+ QQ("He did not study. ____, he failed the test.","As a result",["In contrast","Meanwhile"],"result"),
+ QQ("The first plan was cheap. ____, the second plan was faster.","On the other hand",["Because of this","In addition to"],"contrast"),
+ QQ("Take an umbrella. ____, you will get wet.","Otherwise",["Moreover","For instance"],"otherwise = if you do not"),
+ QQ("____ the heavy traffic, he arrived on time.","Despite",["Because of","Due to"],"despite + noun = contrast")]},
+{t:"Skill 8 · True, false or not stated?",d:"Read the short text. Decide if the statement is true, false or not stated.",k:"mc",q:[
+ ["Text: “The café opens at eight and closes at six. It is closed on Sundays.” Statement: The café is open on Saturdays.",["True","False","Not stated"],2,"Saturday is not mentioned."],
+ ["Text: “Anna moved to Berlin in 2019 to study music.” Statement: Anna studies in Germany.",["True","False","Not stated"],0,"Berlin is in Germany."],
+ ["Text: “The museum is free for children under twelve.” Statement: Adults must pay.",["True","False","Not stated"],2,"The text says nothing about adults."],
+ ["Text: “Tom never drinks coffee after lunch.” Statement: Tom drinks coffee in the evening.",["True","False","Not stated"],1,"never after lunch"],
+ ["Text: “The bridge was built in 1890 and repaired twice.” Statement: The bridge has been repaired.",["True","False","Not stated"],0,"repaired twice"],
+ ["Text: “Most students live near the campus, but a few travel by train.” Statement: All students live near the campus.",["True","False","Not stated"],1,"most, not all"],
+ ["Text: “The company plans to open an office in Madrid next year.” Statement: The company already has an office in Madrid.",["True","False","Not stated"],1,"plans to open = does not have yet"],
+ ["Text: “Light travels faster than sound.” Statement: Sound is slower than light.",["True","False","Not stated"],0,"same meaning"]]}
 ]);
 /* interactive sets go into their own container, skill builders below */
 (function(){var w=document.getElementById("exwrap");w.id="exwrap_real";var ir=document.getElementById("irwrap");ir.id="exwrap";boot(IR,"det-r-ir-");ir.id="irwrap";w.id="exwrap";boot(EX.slice(2),"det-r-")})();

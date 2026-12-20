@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">DET Start</a><a href="reading.html">📖 Reading workout</a><a href="writing.html">✍️ Writing</a></div></div>
+<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">DET Start</a><a href="reading.html">📖 Reading</a><a href="writing.html">✍️ Writing</a><a href="listening.html">🎧 Listening</a><a href="speaking.html">🎤 Speaking</a><a href="vocab.html">📚 Vocabulary</a><a href="mock.html">🎯 Mock and tracker</a></div></div>
 <main>
 <style>
 .hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:8px}
@@ -22,34 +22,130 @@
 .hub .go{margin-top:auto;font-weight:800;color:var(--acc)}
 .hub a.first{background:var(--acc);border-color:var(--acc);color:#fff}
 .hub a.first span,.hub a.first .go{color:#fff;opacity:.9}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.map .card{margin:0}
+.map h3{margin:0 0 8px;font-size:22px;font-weight:800}
+.map ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.65}
+.map li span{color:var(--mute)}
+.ten{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.ten li{counter-increment:t;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 14px 56px;position:relative;line-height:1.5;font-size:15.5px}
+.ten li::before{content:counter(t);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--pen);font:800 15px/30px var(--disp);text-align:center}
+.ten b{display:block}
+.disc{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);margin-top:30px;padding-top:14px;max-width:none}
 </style>
 <header class="hero">
-<span class="eyebrow">Duolingo English Test · preparation</span>
+<span class="eyebrow">Duolingo English Test · complete preparation</span>
 <h1>Train like <mark>the real test.</mark></h1>
-<p class="lead" style="margin-top:18px">Two intensive lessons in the real DET format, with timers, instant checking, model answers and a lot of practice.</p>
+<p class="lead" style="margin-top:18px">Every block of the test in one place: strategies, timed trainers in the real task format, instant checking, model answers, a vocabulary trainer, a mock circuit and a progress tracker.</p>
 <div class="bento">
-<div class="big"><b>10–160</b><span>the DET score scale</span></div>
-<div><b>4</b><span>subscores: Reading, Writing, Listening, Speaking</span></div>
-<div><b>18</b><span>exercises with instant checking</span></div>
-<div><b>7</b><span>timed trainers in the real task format</span></div>
+<div class="big"><b>4 blocks</b><span>Reading · Listening · Writing · Speaking</span></div>
+<div><b>10–160</b><span>the DET score scale</span></div>
+<div><b>≈ 1 hour</b><span>the length of the real test</span></div>
+<div><b>7 pages</b><span>lessons, vocabulary and mock</span></div>
 </div>
 </header>
 
 <h2 id="lessons">📚 Choose a lesson</h2>
 <div class="hub">
-<a class="first" href="reading.html"><span class="em">📖</span><b>Reading workout</b><span>All four reading tasks, timed</span><ul><li>Read and Select, 5 seconds a word</li><li>Fill in the Blanks and Read and Complete</li><li>two Interactive Reading sets</li><li>six skill builders and a mistake log</li></ul><span class="go">Open lesson →</span></a>
-<a href="writing.html"><span class="em">✍️</span><b>Writing</b><span>Photo, Interactive Writing, Writing Sample</span><ul><li>how each task works and is scored</li><li>structures, phrases and marked models</li><li>photo trainer with twenty practice photos</li><li>timed trainers and ten exercises</li></ul><span class="go">Open lesson →</span></a>
+<a class="first" href="reading.html"><span class="em">📖</span><b>Reading</b><span>All four reading tasks, timed</span><ul><li>Read and Select, Fill in the Blanks, Read and Complete</li><li>two Interactive Reading sets</li><li>skill builders and a mistake log</li></ul><span class="go">Open lesson →</span></a>
+<a href="writing.html"><span class="em">✍️</span><b>Writing</b><span>Photo, Interactive Writing, Writing Sample</span><ul><li>structures, phrases and marked models</li><li>12 practice pictures with a 60-second trainer</li><li>timed trainers and ten exercises</li></ul><span class="go">Open lesson →</span></a>
+<a href="listening.html"><span class="em">🎧</span><b>Listening</b><span>Type, complete, respond, summarize</span><ul><li>Listen and Type with word-by-word checking</li><li>Listen and Complete, Listen and Respond</li><li>Summarize the Conversation and nine skill builders</li></ul><span class="go">Open lesson →</span></a>
+<a href="speaking.html"><span class="em">🎤</span><b>Speaking</b><span>Record yourself in the real task format</span><ul><li>photo, read-then-speak, interactive and sample</li><li>phrase bank, shadowing, fluency toolkit</li><li>pronunciation lab for Ukrainian speakers</li></ul><span class="go">Open lesson →</span></a>
+<a href="vocab.html"><span class="em">📚</span><b>Vocabulary</b><span>112 core words and connectors</span><ul><li>eight topics with Ukrainian translations</li><li>flashcards, quiz and spelling trainer</li><li>phrase bank and spelling traps</li></ul><span class="go">Open lesson →</span></a>
+<a href="mock.html"><span class="em">🎯</span><b>Mock and tracker</b><span>Practise the whole test</span><ul><li>one-hour mock circuit</li><li>score calculator with CEFR level</li><li>progress tracker and test-day checklist</li></ul><span class="go">Open lesson →</span></a>
 </div>
 
 <h2 id="how">🧭 How the test works</h2>
 <ol class="struct">
-<li><b>You take it online, at home</b>You need a computer, a camera, a quiet room and your ID.</li>
+<li><b>You take it online, at home</b>You need a computer, a camera, a microphone, a quiet room and your ID.</li>
 <li><b>Many questions are adaptive</b>The test gets harder when you answer correctly, so difficult questions are a good sign.</li>
 <li><b>You cannot go back</b>Every question has its own timer. When time is up, the test moves on.</li>
-<li><b>Your overall score is the average of four subscores</b>Reading, Writing, Listening and Speaking, each from 10 to 160.</li>
+<li><b>The overall score is the average of four subscores</b>Reading, Listening, Writing and Speaking, each from 10 to 160.</li>
 <li><b>The Writing Sample and Speaking Sample are shared</b>Universities that receive your score can read and watch them.</li>
 </ol>
+
+<h2 id="map">🗺️ Map of the test</h2>
+<p class="lead">All timings are from the official 2026 Question Guide. The test is adaptive, so the number of questions varies.</p>
+<div class="map">
+<div class="card"><h3>📖 Reading</h3><ul>
+<li><b>Read and Select</b> <span>15–18 words · 5 s each</span></li>
+<li><b>Fill in the Blanks</b> <span>6–9 sentences · 20 s each</span></li>
+<li><b>Read and Complete</b> <span>3–6 passages · 3 min each</span></li>
+<li><b>Interactive Reading</b> <span>2 sets of 6 questions · 7–8 min per set</span></li></ul></div>
+<div class="card"><h3>🎧 Listening</h3><ul>
+<li><b>Listen and Type</b> <span>6–9 sentences · 1 min each · 3 plays</span></li>
+<li><b>Listen and Complete</b> <span>3–4 per scenario · shares 6.5 min</span></li>
+<li><b>Listen and Respond</b> <span>5–6 per scenario · each clip once</span></li>
+<li><b>Summarize the Conversation</b> <span>75 s · also counts for Writing</span></li></ul></div>
+<div class="card"><h3>✍️ Writing</h3><ul>
+<li><b>Write About the Photo</b> <span>3 photos · 1 min each</span></li>
+<li><b>Interactive Writing</b> <span>30 s prep · 5 min + 3 min follow-up</span></li>
+<li><b>Writing Sample</b> <span>30 s prep · 5 min · shared with schools</span></li></ul></div>
+<div class="card"><h3>🎤 Speaking</h3><ul>
+<li><b>Speak About the Photo</b> <span>20 s look · 90 s speak</span></li>
+<li><b>Read, Then Speak</b> <span>20 s prep · 90 s speak</span></li>
+<li><b>Interactive Speaking</b> <span>6–8 questions · 35 s each</span></li>
+<li><b>Speaking Sample</b> <span>30 s prep · 3 min · shared with schools</span></li></ul></div>
+</div>
+
+<h2 id="ten">🔟 Ten rules that work in every task</h2>
+<ol class="ten">
+<li><b>Always answer.</b>An empty box scores zero. A half-right answer earns credit.</li>
+<li><b>Know the timer.</b>Practise with the real time limits until the pace feels normal.</li>
+<li><b>Use the whole time in production tasks.</b>Short writing and speaking answers give the scorer little to judge.</li>
+<li><b>Use a fixed structure.</b>A plan saves thinking time: big picture, details, guess; or answer, reason, example.</li>
+<li><b>Check endings.</b>-s, -ed and -ing mistakes appear in all four blocks.</li>
+<li><b>Spelling counts.</b>In Fill in the Blanks, Read and Complete and Listen and Type, one wrong letter is a mistake.</li>
+<li><b>Read the whole sentence.</b>Most gap answers depend on the words after the gap, not only before it.</li>
+<li><b>Do not stop on one question.</b>You cannot go back, so a guess is better than a long freeze.</li>
+<li><b>Describe, do not label.</b>Use sentences with colours, places and guesses, not single words.</li>
+<li><b>Train your weakest block most.</b>The overall score is an average, so the weak block holds your score down. Use the tracker.</li>
+</ol>
+
+<h2 id="plan">📅 Study plans</h2>
+<p class="lead">Choose a plan and tick the days as you go. The ticks are saved in this browser.</p>
+<h3>7-day sprint (about 60–90 minutes a day)</h3>
+<div class="planwk" id="plan7">
+<div class="card"><h4>Day 1 · Reading basics</h4><label><input type="checkbox"> Read the Reading overview</label><label><input type="checkbox"> Read and Select × 3 rounds</label><label><input type="checkbox"> Fill in the Blanks × 2 rounds</label></div>
+<div class="card"><h4>Day 2 · Reading depth</h4><label><input type="checkbox"> Read and Complete, three passages</label><label><input type="checkbox"> Interactive Reading, one set</label><label><input type="checkbox"> Vocabulary: two topics, flashcards</label></div>
+<div class="card"><h4>Day 3 · Listening I</h4><label><input type="checkbox"> Read the Listening strategy</label><label><input type="checkbox"> Listen and Type × 2 rounds</label><label><input type="checkbox"> Skill builders 1–3</label></div>
+<div class="card"><h4>Day 4 · Listening II</h4><label><input type="checkbox"> Listen and Complete, all scenarios</label><label><input type="checkbox"> Listen and Respond, all scenarios</label><label><input type="checkbox"> Summarize the Conversation × 2</label></div>
+<div class="card"><h4>Day 5 · Writing</h4><label><input type="checkbox"> Learn the photo plan and phrases</label><label><input type="checkbox"> Photo trainer × 6 pictures</label><label><input type="checkbox"> One Interactive Writing, one Writing Sample</label></div>
+<div class="card"><h4>Day 6 · Speaking</h4><label><input type="checkbox"> Learn the phrases that keep you talking</label><label><input type="checkbox"> Record 3 photo and 3 Read, Then Speak answers</label><label><input type="checkbox"> One Interactive Speaking set</label></div>
+<div class="card"><h4>Day 7 · Mock</h4><label><input type="checkbox"> The full mock circuit</label><label><input type="checkbox"> Score calculator and tracker review</label><label><input type="checkbox"> Plan your weakest block</label></div>
+</div>
+<h3 style="margin-top:22px">4-week plan (4–5 sessions a week)</h3>
+<div class="planwk" id="plan28">
+<div class="card"><h4>Week 1 · Foundations</h4><label><input type="checkbox"> All Reading drills, twice</label><label><input type="checkbox"> Vocabulary: four topics</label><label><input type="checkbox"> Spelling traps written out</label><label><input type="checkbox"> Official free practice test</label></div>
+<div class="card"><h4>Week 2 · Listening and Writing</h4><label><input type="checkbox"> Listen and Type: five rounds</label><label><input type="checkbox"> All Listening drills once</label><label><input type="checkbox"> Photo trainer: 12 pictures</label><label><input type="checkbox"> Two Interactive Writing, two Writing Samples</label></div>
+<div class="card"><h4>Week 3 · Speaking and polish</h4><label><input type="checkbox"> Fluency toolkit and shadowing</label><label><input type="checkbox"> 5 photo, 5 Read, Then Speak recordings</label><label><input type="checkbox"> Two Interactive Speaking sets</label><label><input type="checkbox"> Two Speaking Samples</label></div>
+<div class="card"><h4>Week 4 · Mocks and weak points</h4><label><input type="checkbox"> Full mock circuit, twice</label><label><input type="checkbox"> Repeat your mistakes in each block</label><label><input type="checkbox"> Test-day checklist</label><label><input type="checkbox"> Second official practice test</label></div>
+</div>
+
+<h2 id="scores">🎯 What do the scores mean?</h2>
+<div class="up">
+<div><div class="lo"><small>B1 · 60–95</small>You can handle everyday situations and describe experiences, with some awkwardness or hesitation.</div><span class="ar">→</span><div class="hi"><small>B2 · 100–125</small>You can follow longer texts and conversations, and communicate on most topics.</div></div>
+<div><div class="lo"><small>C1 · 130–150</small>You use English fluently and flexibly in study and work.</div><span class="ar">→</span><div class="hi"><small>C2 · 155–160</small>You understand virtually everything and express yourself precisely.</div></div>
+</div>
+<p class="small mute">The CEFR ranges are Duolingo's published alignment. Universities choose their own minimum scores. Use the <a href="mock.html#calc">score calculator</a> to turn four subscores into the overall score.</p>
+
+<h2 id="sources">🔗 Official sources</h2>
+<div class="res">
+<a href="https://englishtest-static.duolingo.com/media/resources/Questions%20Guide%202026.pdf"><small>Official · PDF</small><b>DET Question Guide 2026</b><span>The source for the timings used on this site.</span></a>
+<a href="https://englishtest-static.duolingo.com/media/resources/DET_Scoring%20Guide%20for%20Teachers%20(2026).pdf"><small>Official · PDF</small><b>DET Scoring Guide 2026</b><span>Scoring criteria and sample answers.</span></a>
+<a href="https://englishtest.duolingo.com/"><small>Official · free</small><b>Free practice test</b><span>Your real interface and question types.</span></a>
+<a href="https://blog.englishtest.duolingo.com/duolingo-test-aligned-with-cefr/"><small>Official · blog</small><b>CEFR alignment</b><span>The B1–C2 score ranges.</span></a>
+</div>
+<p class="disc">This is an independent study aid. It is not affiliated with, endorsed by or sponsored by Duolingo, Inc. “Duolingo English Test” and “DET” belong to their owners. All texts, exercises, pictures and model answers on this site were written for this course. Timings and task descriptions come from Duolingo's official guides, which can change, so always check the official site before your test. Score and level estimates are guides, not predictions.</p>
 </main>
+<script src="common.js"></script>
+<script>
+
+(function(){
+  ["plan7","plan28"].forEach(function(id){Array.prototype.forEach.call(document.querySelectorAll("#"+id+" input"),function(cb,i){cb.checked=store("det-"+id+i)==="1";cb.addEventListener("change",function(){store("det-"+id+i,cb.checked?"1":"0")})})});
+})();
+
+</script>
 <script>
 if(window.parent!==window){try{document.documentElement.classList.add("framed");document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(/^[a-z-]+\.html$/.test(h)){e.preventDefault();window.parent.postMessage({go:h},"*")}})}catch(e){}}
 </script>

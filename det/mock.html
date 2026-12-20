@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DET Mock test and tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">DET Start</a><a href="reading.html">📖 Reading</a><a href="writing.html">✍️ Writing</a><a href="listening.html">🎧 Listening</a><a href="speaking.html">🎤 Speaking</a><a href="vocab.html">📚 Vocabulary</a><a href="mock.html" aria-current="page">🎯 Mock and tracker</a></div><nav aria-label="Lesson sections">
+<a href="#circuit">🎯 Mock circuit</a><a href="#calc">🧮 Score calculator</a><a href="#tracker">📈 Progress tracker</a><a href="#day">📋 Test-day checklist</a><a href="#ready">✅ Am I ready?</a>
+</nav></div>
+<main>
+<header class="hero">
+<span class="eyebrow">Duolingo English Test · Mock test and tracker</span>
+<h1>Practise the whole test. <mark>Track the progress.</mark></h1>
+<p class="lead" style="margin-top:18px">A one-hour mock circuit that mixes every block, a calculator that turns four subscores into an overall score and a CEFR level, a progress tracker that collects your results automatically, and a test-day checklist.</p>
+<div class="bento">
+<div class="big"><b>≈ 1 hour</b><span>the real test is about one hour</span></div>
+<div><b>4</b><span>blocks in the mock circuit</span></div>
+<div><b>10–160</b><span>overall score = average of four subscores</span></div>
+<div><b id="logc">0</b><span>results saved in this browser</span></div>
+</div>
+</header>
+
+<h2 id="circuit">🎯 Mock circuit</h2>
+<p class="lead">Do the parts in order, in one sitting, with no pauses between tasks. Each item opens the trainer for that task. Tick it when you are done and write down your result.</p>
+<div class="tip">💡 This circuit is not adaptive, so it cannot predict your real score. It trains stamina, timing and the order of tasks. Use the tracker below for trends.</div>
+<div id="circ"></div>
+<div class="card"><b>Total:</b> <span id="circtot">0</span> of <span id="circall">0</span> tasks done · about <span id="circmin">0</span> minutes planned <button type="button" id="circreset" style="margin-left:12px">Reset the circuit</button></div>
+
+<h2 id="calc">🧮 Score calculator</h2>
+<p class="lead">Enter four subscores from an official practice test or a real result. The overall DET score is the average of the four subscores, shown in steps of five.</p>
+<div class="card">
+<div class="calc">
+<label>Reading<input type="number" id="c_r" min="10" max="160" step="5" placeholder="e.g. 105"></label>
+<label>Listening<input type="number" id="c_l" min="10" max="160" step="5" placeholder="e.g. 100"></label>
+<label>Writing<input type="number" id="c_w" min="10" max="160" step="5" placeholder="e.g. 95"></label>
+<label>Speaking<input type="number" id="c_s" min="10" max="160" step="5" placeholder="e.g. 100"></label>
+<label>Target score<input type="number" id="c_t" min="10" max="160" step="5" placeholder="e.g. 110"></label>
+</div>
+<div id="calcout" class="dres" style="font-size:16px">Fill in the four subscores.</div>
+<p class="small mute" style="margin:0">Alignment with CEFR, from Duolingo's published comparison: B1 = 60–95, B2 = 100–125, C1 = 130–150, C2 = 155–160. Universities set their own minimum scores. Always check what your programme requires.</p>
+</div>
+
+<h2 id="tracker">📈 Progress tracker</h2>
+<p class="lead">Every exercise and trainer on this site saves its result here: percent correct for auto-checked drills, and percent of the available time you used for the speaking trainers. Nothing leaves your browser.</p>
+<div class="card" id="bars"></div>
+<div class="card">
+<h3 style="margin:0 0 8px">Add a result by hand</h3>
+<div class="calc">
+<label>Block<select id="m_b" style="font:inherit;font-size:16px;padding:9px;border:2px solid var(--line);border-radius:12px;background:#fff"><option>Reading</option><option>Listening</option><option>Writing</option><option>Speaking</option><option>Vocabulary</option></select></label>
+<label>Task<input type="text" id="m_t" placeholder="e.g. Writing Sample" style="width:100%"></label>
+<label>Result, 0–100<input type="number" id="m_v" min="0" max="100" placeholder="e.g. 80"></label>
+<label>&nbsp;<button type="button" class="primary" id="m_add">Save</button></label>
+</div>
+<p class="small mute" style="margin:0">Use this for tasks that cannot be auto-checked: for example, give a Writing Sample 0–100 according to the self-check sheet or a teacher's feedback.</p>
+</div>
+<div class="card"><h3 style="margin:0 0 8px">Latest results</h3><div id="logtab"></div>
+<div class="abar"><button type="button" id="l_copy">Copy as text</button><button type="button" id="l_clear">Clear all results</button><span class="small mute" id="l_msg"></span></div></div>
+
+<h2 id="day">📋 Test-day checklist</h2>
+<div class="card chk" id="dayc">
+<label><input type="checkbox"> I have a stable internet connection and a charged laptop with the charger plugged in.</label>
+<label><input type="checkbox"> My camera and microphone work, and I am sitting in a quiet, well-lit room.</label>
+<label><input type="checkbox"> I have a valid ID document (the one named in my registration) with me.</label>
+<label><input type="checkbox"> My desk is clear: no notes, books, phones or second screens in the room.</label>
+<label><input type="checkbox"> I have closed all other programmes and browser tabs.</label>
+<label><input type="checkbox"> I have read the current rules and technical requirements on the official site.</label>
+<label><input type="checkbox"> I have drunk some water and I know where the toilet is. The test cannot be paused.</label>
+<label><input type="checkbox"> I have a plan for the last two tasks: Writing Sample (5 min) and Speaking Sample (3 min).</label>
+</div>
+<p class="small mute">The official requirements can change. Always check the “Before you test” pages on englishtest.duolingo.com a few days before.</p>
+
+<h2 id="ready">✅ Am I ready?</h2>
+<div class="card chk" id="readyc">
+<p class="small mute" style="margin-top:0">A practical guide, not an official rule. Tick what is true.</p>
+<label><input type="checkbox"> I score 80 % or more in Read and Select, Fill in the Blanks and Read and Complete in three sessions in a row.</label>
+<label><input type="checkbox"> I score 85 % or more in Listen and Type, with new sentences, at normal speed.</label>
+<label><input type="checkbox"> I can write three photo answers (3–4 sentences each) in the three-minute mock without stopping.</label>
+<label><input type="checkbox"> I write a 100+ word Writing Sample in five minutes with a clear structure.</label>
+<label><input type="checkbox"> I fill at least 70 % of the time in every speaking recording.</label>
+<label><input type="checkbox"> I finished the full mock circuit twice in one sitting.</label>
+<label><input type="checkbox"> I took the official free practice test and I know my weakest block.</label>
+</div>
+
+<h2 id="resources">🌐 Official practice</h2>
+<div class="res">
+<a href="https://englishtest.duolingo.com/"><small>Official · free</small><b>Duolingo English Test practice test</b><span>The only practice that shows your real interface and question types.</span></a>
+<a href="https://englishtest-static.duolingo.com/media/resources/Questions%20Guide%202026.pdf"><small>Official · PDF</small><b>DET Question Guide 2026</b><span>All task types, timing and scoring in one document.</span></a>
+<a href="https://englishtest-static.duolingo.com/media/resources/DET_Scoring%20Guide%20for%20Teachers%20(2026).pdf"><small>Official · PDF</small><b>DET Scoring Guide 2026</b><span>How scores are built, with sample answers at different levels.</span></a>
+<a href="https://blog.englishtest.duolingo.com/duolingo-test-aligned-with-cefr/"><small>Official · blog</small><b>CEFR alignment</b><span>The validated score ranges for B1, B2, C1 and C2.</span></a>
+</div>
+</main>
+<script src="common.js"></script>
+<script>
+
+var CIRC=[
+["Part A · Reading",[["Read and Select, one round of 18 words",2,"reading.html#select"],["Fill in the Blanks, one round of 9 sentences",3,"reading.html#blanks"],["Read and Complete, one passage",3,"reading.html#complete"],["Interactive Reading, one set with the timer",8,"reading.html#interactive"]]],
+["Part B · Listening",[["Listen and Type, one round of 6 sentences",6,"listening.html#type"],["Listen and Complete, one scenario",3,"listening.html#complete"],["Listen and Respond, one scenario",4,"listening.html#respond"]]],
+["Part C · Writing",[["Write About the Photo, three photos, one minute each",3,"writing.html#phototrain"],["Interactive Writing, both parts",9,"writing.html#interactive"],["Writing Sample, five minutes",6,"writing.html#sample"]]],
+["Part D · Speaking",[["Speak About the Photo",2,"speaking.html#photo"],["Read, Then Speak",2,"speaking.html#rts"],["Interactive Speaking, one set of 6 questions",5,"speaking.html#interactive"],["Speaking Sample, three minutes",4,"speaking.html#sample"]]]
+];
+(function(){
+  var wrap=document.getElementById("circ"),n=0,all=0,mins=0,state={};
+  try{state=JSON.parse(store("det-mock")||"{}")}catch(e){state={}}
+  CIRC.forEach(function(p,pi){
+    var c=el("div","card"),tot=0;p[1].forEach(function(t){tot+=t[1]});
+    c.appendChild(el("h3",null,p[0]+" <span class='pill'>≈ "+tot+" min</span>"));
+    p[1].forEach(function(t,ti){
+      var key=pi+"_"+ti,row=el("label");row.style.cssText="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)";
+      var cb=el("input");cb.type="checkbox";cb.checked=!!state[key];cb.onchange=function(){state[key]=cb.checked?1:0;store("det-mock",JSON.stringify(state));count()};
+      var span=el("span",null,t[0]);span.style.flex="1 1 260px";var m=el("span","pill",t[1]+" min");var a=el("a",null,"Open →");a.href=t[2];a.style.fontWeight="800";
+      row.appendChild(cb);row.appendChild(span);row.appendChild(m);row.appendChild(a);c.appendChild(row);all++;mins+=t[1];
+    });
+    wrap.appendChild(c);
+  });
+  function count(){n=0;Object.keys(state).forEach(function(k){if(state[k])n++});document.getElementById("circtot").textContent=n}
+  document.getElementById("circall").textContent=all;document.getElementById("circmin").textContent=mins;count();
+  document.getElementById("circreset").onclick=function(){state={};store("det-mock","{}");Array.prototype.forEach.call(wrap.querySelectorAll("input"),function(i){i.checked=false});count()};
+})();
+
+/* calculator */
+(function(){
+  var ids=["c_r","c_l","c_w","c_s","c_t"],out=document.getElementById("calcout");
+  function cefr(x){return x<60?"A1–A2":x<=95?"B1":x<=125?"B2":x<=150?"C1":"C2"}
+  function r5(x){return Math.round(x/5)*5}
+  function calc(){
+    var v=ids.map(function(i){var e=document.getElementById(i);store("det-"+i,e.value);return parseFloat(e.value)});
+    var r=v[0],l=v[1],w=v[2],s=v[3],t=v[4];
+    if([r,l,w,s].some(function(x){return isNaN(x)||x<10||x>160})){out.textContent="Fill in the four subscores (10–160).";return}
+    var ov=r5((r+l+w+s)/4),names=["Reading","Listening","Writing","Speaking"],arr=[r,l,w,s],min=Math.min.apply(null,arr),weak=names[arr.indexOf(min)];
+    var h="<b style='font-size:22px'>Overall: "+ov+"</b> · CEFR "+cefr(ov)+"<br>Literacy (Reading + Writing): "+r5((r+w)/2)+" · Comprehension (Reading + Listening): "+r5((r+l)/2)+" · Conversation (Speaking + Listening): "+r5((s+l)/2)+" · Production (Speaking + Writing): "+r5((s+w)/2)+"<br>Weakest subscore: <b>"+weak+" ("+min+")</b>";
+    if(!isNaN(t)){var gap=t-ov;h+="<br>"+(gap<=0?"You are at or above your target of "+t+".":"To reach "+t+" you need about +"+gap+" on average in each subscore. Start with "+weak+".")}
+    out.innerHTML=h;
+  }
+  ids.forEach(function(i){var e=document.getElementById(i);e.value=store("det-"+i)||"";e.addEventListener("input",calc)});calc();
+})();
+
+/* tracker */
+(function(){
+  var blocks=["Reading","Listening","Writing","Speaking","Vocabulary"];
+  function d(t){var x=new Date(t);return x.getDate()+"."+(x.getMonth()+1)+" "+("0"+x.getHours()).slice(-2)+":"+("0"+x.getMinutes()).slice(-2)}
+  function render(){
+    var a=getLog();document.getElementById("logc").textContent=a.length;
+    var bars=document.getElementById("bars");bars.innerHTML="<h3 style='margin:0 0 10px'>Average of the last 10 results per block</h3>";
+    blocks.forEach(function(b){
+      var l=a.filter(function(x){return x.b===b}).slice(-10),avg=l.length?Math.round(l.reduce(function(s,x){return s+x.v},0)/l.length):null;
+      var row=el("div");row.style.cssText="display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:6px 0";
+      row.appendChild(el("b",null,b));var p=el("div","prog");p.style.margin="0";p.innerHTML="<i style='width:"+(avg||0)+"%'></i>";row.appendChild(p);row.appendChild(el("span","small mute",avg===null?"no results yet":avg+"% · "+l.length+" results"));bars.appendChild(row);
+    });
+    var t=document.getElementById("logtab");
+    if(!a.length){t.innerHTML="<p class='mute'>No results yet. Do an exercise and come back.</p>";return}
+    var h="<table class='logt'><tr><th>When</th><th>Block</th><th>Task</th><th>Result</th></tr>";
+    a.slice(-15).reverse().forEach(function(x){h+="<tr><td>"+d(x.t)+"</td><td>"+x.b+"</td><td>"+String(x.k).replace(/</g,"&lt;")+"</td><td><b>"+x.v+"%</b></td></tr>"});
+    t.innerHTML=h+"</table>";
+  }
+  document.getElementById("m_add").onclick=function(){var v=parseFloat(document.getElementById("m_v").value),tk=document.getElementById("m_t").value.trim()||"Manual entry";if(isNaN(v)||v<0||v>100)return;logResult(document.getElementById("m_b").value,tk,Math.round(v));document.getElementById("m_v").value="";render()};
+  var clr=document.getElementById("l_clear"),armed=false;
+  clr.onclick=function(){if(!armed){armed=true;clr.textContent="Press again to delete everything";setTimeout(function(){armed=false;clr.textContent="Clear all results"},4000);return}store("det-log","[]");armed=false;clr.textContent="Clear all results";render()};
+  document.getElementById("l_copy").onclick=function(){var txt=getLog().map(function(x){return d(x.t)+"\t"+x.b+"\t"+x.k+"\t"+x.v+"%"}).join("\n");var m=document.getElementById("l_msg");
+    try{navigator.clipboard.writeText(txt).then(function(){m.textContent="Copied."},function(){m.textContent="Copy is blocked here."})}catch(e){m.textContent="Copy is blocked here."}};
+  render();
+})();
+
+/* checklists */
+(function(){
+  ["dayc","readyc"].forEach(function(id){Array.prototype.forEach.call(document.querySelectorAll("#"+id+" input"),function(cb,i){cb.checked=store("det-"+id+i)==="1";cb.addEventListener("change",function(){store("det-"+id+i,cb.checked?"1":"0")})})});
+})();
+boot([],"det-m-");
+
+</script>
+<script>
+if(window.parent!==window){try{document.documentElement.classList.add("framed");document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(/^[a-z-]+\.html$/.test(h)){e.preventDefault();window.parent.postMessage({go:h},"*")}})}catch(e){}}
+</script>
+</body>
+</html>

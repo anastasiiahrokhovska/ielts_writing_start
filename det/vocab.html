@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DET Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="site" role="navigation" aria-label="Course pages"><a class="brand" href="index.html">DET Start</a><a href="reading.html">📖 Reading</a><a href="writing.html">✍️ Writing</a><a href="listening.html">🎧 Listening</a><a href="speaking.html">🎤 Speaking</a><a href="vocab.html" aria-current="page">📚 Vocabulary</a><a href="mock.html">🎯 Mock and tracker</a></div><nav aria-label="Lesson sections">
+<a href="#learn">📚 Word lists</a><a href="#cards">🃏 Flashcards</a><a href="#quiz">❓ Quiz</a><a href="#type">⌨️ Spelling</a><a href="#phrases">💬 Phrase bank</a><a href="#traps">⚠️ Spelling traps</a><a href="#homework">🏠 Homework</a>
+</nav></div>
+<main>
+<header class="hero">
+<span class="eyebrow">Duolingo English Test · Essentials</span>
+<h1>The words <mark>the test keeps using.</mark></h1>
+<p class="lead" style="margin-top:18px">112 useful B2 words in eight topics, with Ukrainian translations, audio and examples. Learn them, flip the cards, take the quiz and train the spelling. The same words appear in reading, listening, writing and speaking tasks.</p>
+<div class="bento">
+<div class="big"><b>112</b><span>core words in 8 topics</span></div>
+<div><b>4</b><span>ways to train: lists, cards, quiz, spelling</span></div>
+<div><b>🔊</b><span>audio for every word</span></div>
+<div><b id="knownc">0</b><span>words you already know</span></div>
+</div>
+</header>
+
+<div class="card" style="margin-top:12px"><label for="scope"><b>Practise:</b></label> <select id="scope" style="font:inherit;font-size:16px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff"></select> <span class="small mute">This choice is used by the flashcards, the quiz and the spelling trainer.</span></div>
+
+<h2 id="learn">📚 Word lists</h2>
+<p class="lead">Read each list aloud, then press 🔊 on the words you cannot pronounce.</p>
+<div class="vgrid" id="vlists"></div>
+
+<h2 id="cards">🃏 Flashcards</h2>
+<p class="lead">Tap the card to see the translation. Mark each word, and the trainer remembers what you know in this browser.</p>
+<div class="drill">
+<div class="meterline"><label><input type="checkbox" id="onlyunk"> only words I do not know yet</label><span class="pill" id="cardpos">0 / 0</span></div>
+<div class="fcard" id="fcard"><div class="in" id="fin"><div class="fr"><div class="w" id="fen"></div><button type="button" class="play mini" id="fsay" style="margin-top:14px">🔊 Listen</button></div><div class="bk"><div class="w" id="fua"></div><p class="ex" id="fex"></p></div></div></div>
+<div class="yn"><button type="button" id="fno">✗ Not yet</button><button type="button" class="primary" id="fyes">✓ I know it</button></div>
+<p class="small mute" style="text-align:center">Or move without marking: <button type="button" id="fprev">← Back</button> <button type="button" id="fnext">Next →</button> <button type="button" id="fshuf">🔀 Shuffle</button></p>
+</div>
+
+<h2 id="quiz">❓ Quiz: English → Ukrainian</h2>
+<div class="drill" id="qzbox"></div>
+
+<h2 id="type">⌨️ Spelling: Ukrainian → English</h2>
+<p class="lead">You see the Ukrainian word and an example sentence with a gap. Type the English word.</p>
+<div class="drill" id="tpbox"></div>
+
+<h2 id="phrases">💬 Phrase bank: connectors and opinions</h2>
+<p class="lead">The same linking phrases improve writing (coherence) and speaking (fluency). Learn two from every list.</p>
+<div class="vgrid">
+<div class="card"><h3>➕ Adding ideas</h3><ul>
+<li><b>In addition,</b> <span>— крім того</span></li>
+<li><b>Moreover,</b> <span>— до того ж</span></li>
+<li><b>Another point is that…</b> <span>— ще один момент</span></li>
+<li><b>Not only… but also…</b> <span>— не лише… а й…</span></li>
+<li><b>What is more,</b> <span>— більше того</span></li></ul></div>
+<div class="card"><h3>🔀 Contrast</h3><ul>
+<li><b>However,</b> <span>— однак</span></li>
+<li><b>On the other hand,</b> <span>— з іншого боку</span></li>
+<li><b>Although… / Even though…</b> <span>— хоча</span></li>
+<li><b>Despite… / In spite of…</b> <span>— попри</span></li>
+<li><b>Whereas…</b> <span>— тоді як</span></li></ul></div>
+<div class="card"><h3>👉 Reason and result</h3><ul>
+<li><b>because / since / as</b> <span>— тому що</span></li>
+<li><b>The reason is that…</b> <span>— причина в тому, що</span></li>
+<li><b>As a result,</b> <span>— в результаті</span></li>
+<li><b>Therefore,</b> <span>— тому</span></li>
+<li><b>This is why…</b> <span>— ось чому</span></li></ul></div>
+<div class="card"><h3>📌 Examples</h3><ul>
+<li><b>For example, / For instance,</b> <span>— наприклад</span></li>
+<li><b>such as</b> <span>— такий як</span></li>
+<li><b>A good example is…</b> <span>— хороший приклад</span></li>
+<li><b>In particular,</b> <span>— зокрема</span></li>
+<li><b>To illustrate,</b> <span>— для ілюстрації</span></li></ul></div>
+<div class="card"><h3>🗣️ Opinions</h3><ul>
+<li><b>In my opinion,</b> <span>— на мою думку</span></li>
+<li><b>I strongly believe that…</b> <span>— я твердо вірю, що</span></li>
+<li><b>As far as I am concerned,</b> <span>— щодо мене</span></li>
+<li><b>It seems to me that…</b> <span>— мені здається</span></li>
+<li><b>I agree / disagree that…</b> <span>— я згоден / не згоден</span></li></ul></div>
+<div class="card"><h3>🏁 Order and conclusion</h3><ul>
+<li><b>First of all, / Firstly,</b> <span>— по-перше</span></li>
+<li><b>After that, / Then,</b> <span>— після цього</span></li>
+<li><b>Finally,</b> <span>— нарешті</span></li>
+<li><b>To sum up, / In conclusion,</b> <span>— підсумовуючи</span></li>
+<li><b>All in all,</b> <span>— загалом</span></li></ul></div>
+</div>
+
+<h2 id="traps">⚠️ Spelling traps</h2>
+<p class="lead">Words that DET test takers misspell again and again. Write each one three times without looking.</p>
+<div class="vgrid">
+<div class="card"><h3>Double letters</h3><ul>
+<li><b>accommodation</b> <span>— два c, два m</span></li>
+<li><b>necessary</b> <span>— один c, два s</span></li>
+<li><b>occasion</b> <span>— два c, один s</span></li>
+<li><b>embarrassed</b> <span>— два r, два s</span></li>
+<li><b>committee</b> <span>— два m, два t, два e</span></li></ul></div>
+<div class="card"><h3>Silent letters</h3><ul>
+<li><b>knowledge</b> <span>— k і d</span></li>
+<li><b>environment</b> <span>— n перед m</span></li>
+<li><b>Wednesday</b> <span>— d</span></li>
+<li><b>receipt</b> <span>— p</span></li>
+<li><b>government</b> <span>— n</span></li></ul></div>
+<div class="card"><h3>ie / ei</h3><ul>
+<li><b>believe</b> <span>— ie</span></li>
+<li><b>receive</b> <span>— ei після c</span></li>
+<li><b>achieve</b> <span>— ie</span></li>
+<li><b>foreign</b> <span>— ei виняток</span></li>
+<li><b>neighbour</b> <span>— ei + our</span></li></ul></div>
+<div class="card"><h3>Often confused</h3><ul>
+<li><b>their / there / they're</b> <span>— їхній / там / вони є</span></li>
+<li><b>its / it's</b> <span>— його / це є</span></li>
+<li><b>affect / effect</b> <span>— впливати / вплив</span></li>
+<li><b>lose / loose</b> <span>— губити / вільний</span></li>
+<li><b>then / than</b> <span>— тоді / ніж</span></li></ul></div>
+</div>
+
+<h2 id="homework">🏠 Homework</h2>
+<div class="card hw" id="hw">
+<label><input type="checkbox" id="hw0">Read all eight word lists aloud and use 🔊 for the difficult words.</label>
+<label><input type="checkbox" id="hw1">Go through all flashcards and mark each word.</label>
+<label><input type="checkbox" id="hw2">Take the quiz twice. Repeat your mistakes.</label>
+<label><input type="checkbox" id="hw3">Do the spelling trainer for two topics.</label>
+<label><input type="checkbox" id="hw4">Write one sentence with each of ten words you did not know.</label>
+<label><input type="checkbox" id="hw5">Learn two phrases from every phrase bank list.</label>
+<label><input type="checkbox" id="hw6">Write the spelling traps three times each without looking.</label>
+<label><input type="checkbox" id="hw7">Use five new words in a Speaking Sample recording.</label>
+</div>
+</main>
+<script src="common.js"></script>
+<script>
+
+var G=[
+["📖 Study and education",[
+["assignment","завдання","The assignment is due on Friday."],["deadline","крайній термін","She missed the deadline for the application."],["lecture","лекція","The lecture lasted two hours."],["scholarship","стипендія","He won a scholarship to study abroad."],["degree","ступінь","She has a degree in biology."],["research","дослідження","The research took three years."],["attend","відвідувати","Students must attend every seminar."],["submit","подавати, здавати","Please submit your essay online."],["enrol","зараховуватися","I want to enrol on a language course."],["revise","повторювати матеріал","He has to revise for the final exam."],["graduate","закінчувати університет","She will graduate in June."],["tuition","плата за навчання","Tuition fees are high in some countries."],["curriculum","навчальна програма","The school changed its curriculum."],["plagiarism","плагіат","Plagiarism is a serious offence at university."]]],
+["💼 Work and career",[
+["colleague","колега","My colleague helped me with the report."],["employer","роботодавець","Her employer offers flexible hours."],["salary","зарплата","The salary is paid at the end of the month."],["promotion","підвищення","He got a promotion after two years."],["resign","звільнятися за власним бажанням","She decided to resign and start her own business."],["experience","досвід","I have five years of experience in marketing."],["skill","навичка","Communication is an important skill."],["career","кар'єра","He started his career as a teacher."],["schedule","розклад","My schedule is very busy this week."],["responsible","відповідальний","She is responsible for the budget."],["meeting","зустріч, нарада","The meeting starts at ten."],["client","клієнт","We are meeting an important client."],["apply","подавати заявку","I will apply for the job tomorrow."],["freelance","працювати як фрілансер","He works freelance as a designer."]]],
+["💻 Technology and media",[
+["device","пристрій","Turn off all electronic devices."],["software","програмне забезпечення","The software needs an update."],["download","завантажувати","I downloaded the file to my laptop."],["update","оновлення","There is a new update for the app."],["password","пароль","Choose a strong password."],["online","в інтернеті","She studies online in the evenings."],["social media","соціальні мережі","Many teenagers spend hours on social media."],["website","вебсайт","The website is easy to use."],["screen","екран","The screen is too bright."],["artificial intelligence","штучний інтелект","Artificial intelligence is changing many jobs."],["privacy","приватність","People worry about their privacy online."],["network","мережа","The network is down again."],["data","дані","The data shows a clear trend."],["install","встановлювати","Install the program before the lesson."]]],
+["🌍 Environment and nature",[
+["climate","клімат","The climate is warmer than it used to be."],["pollution","забруднення","Air pollution is a problem in big cities."],["recycle","переробляти","We recycle paper and plastic."],["wildlife","дика природа","The park protects local wildlife."],["forest","ліс","A large forest covers the hills."],["renewable","відновлюваний","Wind is a renewable source of energy."],["waste","відходи","Reduce the amount of waste you produce."],["protect","захищати","We must protect the oceans."],["endangered","під загрозою зникнення","The tiger is an endangered species."],["drought","посуха","The drought destroyed the harvest."],["flood","повінь","The flood closed several roads."],["habitat","середовище існування","Many animals lose their habitat."],["global warming","глобальне потепління","Global warming affects the whole planet."],["sustainable","сталий, екологічний","They are building a sustainable city."]]],
+["🏃 Health and lifestyle",[
+["diet","харчування, дієта","A balanced diet includes vegetables."],["exercise","фізичні вправи","Regular exercise improves your mood."],["healthy","здоровий","She leads a healthy lifestyle."],["stress","стрес","Too much stress is bad for you."],["habit","звичка","Reading before bed is a good habit."],["symptom","симптом","A cough is a common symptom."],["recover","одужувати","He is recovering after the operation."],["injury","травма","The injury kept him out of the team."],["balance","баланс","Find a balance between work and rest."],["nutrition","харчування (як наука)","Good nutrition is important for children."],["appointment","запис на прийом","I have a dentist appointment at four."],["prescription","рецепт (лікаря)","The doctor wrote a prescription."],["fitness","фізична форма","Swimming improves your fitness."],["relax","розслаблятися","Music helps me relax."]]],
+["✈️ Travel and places",[
+["journey","подорож","The journey took six hours."],["destination","пункт призначення","Paris is a popular destination."],["luggage","багаж","Your luggage is too heavy."],["passport","паспорт","Do not forget your passport."],["accommodation","житло (на час поїздки)","We booked accommodation near the beach."],["sightseeing","огляд визначних пам'яток","We went sightseeing in the morning."],["departure","відправлення, виліт","The departure is at nine."],["arrival","прибуття","Arrival time is 18:30."],["ticket","квиток","I bought two tickets for the concert."],["tourist","турист","The old town is full of tourists."],["abroad","за кордоном","She wants to study abroad."],["border","кордон","We crossed the border at night."],["reservation","бронювання","I made a reservation for two."],["souvenir","сувенір","I bought a small souvenir for my mother."]]],
+["🤝 Society and relationships",[
+["community","спільнота","The community organised a clean-up day."],["neighbour","сусід","Our neighbour is very friendly."],["culture","культура","I am interested in other cultures."],["tradition","традиція","It is a family tradition."],["opinion","думка","Everyone has the right to an opinion."],["argument","суперечка; аргумент","They had an argument about money."],["generous","щедрий","He is generous with his time."],["reliable","надійний","She is a reliable friend."],["polite","ввічливий","The waiter was very polite."],["support","підтримка; підтримувати","Thank you for your support."],["volunteer","волонтер","She works as a volunteer at a shelter."],["citizen","громадянин","Every citizen has the right to vote."],["gap","розрив, прогалина","There is a gap between rich and poor."],["trust","довіра; довіряти","Trust takes time to build."]]],
+["⚡ Useful verbs and adjectives",[
+["achieve","досягати","She achieved her goal."],["affect","впливати","Weather affects my mood."],["avoid","уникати","Try to avoid the rush hour."],["require","вимагати, потребувати","The job requires good English."],["involve","включати, залучати","The project involves many people."],["suggest","пропонувати","I suggest taking a taxi."],["attract","приваблювати","The festival attracts thousands of visitors."],["reduce","зменшувати","We need to reduce costs."],["increase","збільшувати(ся)","Prices increased last year."],["essential","необхідний","Sleep is essential for health."],["significant","значний","There was a significant change."],["efficient","ефективний","This method is more efficient."],["challenging","складний, але цікавий","It was a challenging task."],["common","поширений, звичайний","It is a common mistake."]]]
+];
+var ALL=[];G.forEach(function(g,gi){g[1].forEach(function(w){ALL.push({en:w[0],ua:w[1],ex:w[2],g:gi})})});
+var known={};try{known=JSON.parse(store("det-v-known")||"{}")}catch(e){known={}}
+function saveKnown(){store("det-v-known",JSON.stringify(known));document.getElementById("knownc").textContent=Object.keys(known).filter(function(k){return known[k]}).length}
+var sel=document.getElementById("scope");
+sel.innerHTML="<option value='all'>All words (112)</option>"+G.map(function(g,i){return "<option value='"+i+"'>"+g[0]+" ("+g[1].length+")</option>"}).join("");
+function pool(){return sel.value==="all"?ALL.slice():ALL.filter(function(w){return w.g===+sel.value})}
+saveKnown();
+
+/* lists */
+(function(){
+  var box=document.getElementById("vlists");
+  G.forEach(function(g){
+    var c=el("div","card");c.appendChild(el("h3",null,g[0]));var ul=el("ul");
+    g[1].forEach(function(w){var li=el("li",null,"<b>"+w[0]+"</b> <span>— "+w[1]+"</span> ");var b=el("button","play mini","🔊");b.type="button";b.setAttribute("aria-label","Listen: "+w[0]);b.onclick=function(){speak(w[0]+". "+w[2])};li.appendChild(b);li.appendChild(el("div","small mute",w[2]));ul.appendChild(li)});
+    c.appendChild(ul);box.appendChild(c);
+  });
+})();
+
+/* flashcards */
+(function(){
+  var deck=[],i=0,card=document.getElementById("fcard");
+  function build(){var p=pool();if(document.getElementById("onlyunk").checked)p=p.filter(function(w){return !known[w.en]});deck=p;if(i>=deck.length)i=0}
+  function show(){
+    build();card.classList.remove("flip");
+    if(!deck.length){document.getElementById("fen").textContent="All known! 🎉";document.getElementById("fua").textContent="";document.getElementById("fex").textContent="";document.getElementById("cardpos").textContent="0 / 0";return}
+    var w=deck[i];document.getElementById("fen").textContent=w.en;document.getElementById("fua").textContent=w.ua;document.getElementById("fex").textContent=w.ex;
+    document.getElementById("cardpos").textContent=(i+1)+" / "+deck.length;
+  }
+  document.getElementById("fin").onclick=function(e){if(e.target.id==="fsay")return;card.classList.toggle("flip")};
+  document.getElementById("fsay").onclick=function(e){e.stopPropagation();if(deck[i])speak(deck[i].en)};
+  function move(d){if(!deck.length)return;i=(i+d+deck.length)%deck.length;show()}
+  document.getElementById("fnext").onclick=function(){move(1)};
+  document.getElementById("fprev").onclick=function(){move(-1)};
+  document.getElementById("fyes").onclick=function(){if(deck[i]){known[deck[i].en]=1;saveKnown()}move(1)};
+  document.getElementById("fno").onclick=function(){if(deck[i]){delete known[deck[i].en];saveKnown()}move(1)};
+  document.getElementById("fshuf").onclick=function(){ALL.sort(function(){return Math.random()-.5});i=0;show()};
+  document.getElementById("onlyunk").onchange=function(){i=0;show()};
+  sel.addEventListener("change",function(){i=0;show();quizReset();typeReset()});
+  show();
+})();
+
+/* quiz */
+var quizReset;
+(function(){
+  var box=document.getElementById("qzbox"),mistakes=[];
+  function setup(){
+    box.innerHTML="<p class='mute'>Choose how many questions you want.</p>";
+    var row=el("div","meterline");[10,20,0].forEach(function(n){var b=el("button","primary",n?n+" words":"All words in this topic");b.type="button";b.onclick=function(){run(n)};row.appendChild(b)});
+    if(mistakes.length){var m=el("button",null,"🔁 Repeat my mistakes ("+mistakes.length+")");m.type="button";m.onclick=function(){var list=mistakes.slice();mistakes=[];go(list)};row.appendChild(m)}
+    box.appendChild(row);
+  }
+  function run(n){var p=shuffle(pool());if(n)p=p.slice(0,n);go(p)}
+  function go(list){
+    var i=0,right=0;mistakes=[];
+    function q(){
+      box.innerHTML="";
+      if(i>=list.length){var pc=Math.round(right/list.length*100);logResult("Vocabulary","Quiz",pc);box.appendChild(el("h3",null,"Finished"));box.appendChild(el("p","bigq",right+" / "+list.length+" ("+pc+"%)"));var again=el("button","primary","Continue");again.type="button";again.onclick=setup;box.appendChild(again);return}
+      var w=list[i],others=shuffle(ALL.filter(function(x){return x.en!==w.en})).slice(0,3),opts=shuffle([w].concat(others));
+      var pr=el("div","prog");pr.innerHTML="<i></i>";pr.firstChild.style.width=(i/list.length*100)+"%";box.appendChild(pr);
+      var h=el("div","bigword",w.en);box.appendChild(h);var sp=el("button","play mini","🔊");sp.type="button";sp.onclick=function(){speak(w.en)};box.appendChild(sp);
+      var o=el("div","opts"),fb=el("div","fb",""),locked=false;
+      opts.forEach(function(x){var b=el("button",null,x.ua);b.type="button";b.onclick=function(){if(locked)return;locked=true;
+        if(x===w){b.className="ok";right++;fb.textContent="✓ "+w.ex}else{b.className="no";mistakes.push(w);Array.prototype.forEach.call(o.children,function(y){if(y.textContent===w.ua)y.className="ok"});fb.textContent="✗ "+w.en+" = "+w.ua+". "+w.ex}
+        var nx=el("button","primary","Next →");nx.type="button";nx.onclick=function(){i++;q()};box.appendChild(nx)};o.appendChild(b)});
+      box.appendChild(o);box.appendChild(fb);
+    }
+    q();
+  }
+  quizReset=function(){mistakes=[];setup()};
+  setup();
+})();
+
+/* typing */
+var typeReset;
+(function(){
+  var box=document.getElementById("tpbox");
+  function setup(){box.innerHTML="";var b=el("button","primary","▶ Start");b.type="button";b.onclick=function(){go(shuffle(pool()).slice(0,12))};box.appendChild(el("p","mute","12 words per round."));box.appendChild(b)}
+  function go(list){
+    var i=0,right=0,miss=[];
+    function q(){
+      box.innerHTML="";
+      if(i>=list.length){var pc=Math.round(right/list.length*100);logResult("Vocabulary","Spelling",pc);box.appendChild(el("h3",null,"Finished"));box.appendChild(el("p","bigq",right+" / "+list.length));if(miss.length)box.appendChild(el("p","mute","Practise again: "+miss.join(", ")));var again=el("button","primary","Continue");again.type="button";again.onclick=setup;box.appendChild(again);return}
+      var w=list[i],gap=w.ex.replace(new RegExp(w.en.split(" ")[0].replace(/[^a-z]/gi,"")+"\\w*","i"),"_____");
+      var pr=el("div","prog");pr.innerHTML="<i></i>";pr.firstChild.style.width=(i/list.length*100)+"%";box.appendChild(pr);
+      box.appendChild(el("div","bigword",w.ua));box.appendChild(el("p","mute",gap));
+      var inp=el("input");inp.type="text";inp.className="wide";inp.setAttribute("aria-label","English word");inp.autocomplete="off";inp.spellcheck=false;inp.style.cssText="width:100%;font:inherit;font-size:20px;border:2px solid var(--line);border-radius:14px;padding:12px 14px";box.appendChild(inp);
+      var hint=el("button",null,"💡 First letter");hint.type="button";hint.style.margin="10px 8px 0 0";hint.onclick=function(){inp.value=w.en.charAt(0);inp.focus()};
+      var ck=el("button","primary","Check");ck.type="button";ck.style.marginTop="10px";var fb=el("div","fb","");
+      function check(){if(ck.dataset.done)return;ck.dataset.done="1";var ok=same(inp.value,w.en);if(ok){right++;inp.className="wide ok";fb.textContent="✓ "+w.en}else{miss.push(w.en);inp.className="wide no";fb.textContent="✗ "+w.en+". Type it correctly once."}
+        speak(w.en);ck.textContent=i+1<list.length?"Next →":"Finish";ck.onclick=function(){i++;q()};ck.dataset.done=""; ck.dataset.checked="1"}
+      ck.onclick=check;inp.addEventListener("keydown",function(e){if(e.key==="Enter"){if(ck.dataset.checked){i++;q()}else check()}});
+      box.appendChild(hint);box.appendChild(ck);box.appendChild(fb);
+    }
+    q();
+  }
+  typeReset=setup;setup();
+})();
+boot([],"det-v-");
+
+</script>
+<script>
+if(window.parent!==window){try{document.documentElement.classList.add("framed");document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(/^[a-z-]+\.html$/.test(h)){e.preventDefault();window.parent.postMessage({go:h},"*")}})}catch(e){}}
+</script>
+</body>
+</html>
