@@ -16,9 +16,9 @@
 <header class="hero">
 <span class="eyebrow">Duolingo English Test · Essentials</span>
 <h1>The words <mark>the test keeps using.</mark></h1>
-<p class="lead" style="margin-top:18px">112 useful B2 words in eight topics, with Ukrainian translations, audio and examples. Learn them, flip the cards, take the quiz and train the spelling. The same words appear in reading, listening, writing and speaking tasks.</p>
+<p class="lead" style="margin-top:18px">140 useful B2 words in ten topics, with Ukrainian translations, audio and examples. Learn them, flip the cards, take the quiz and train the spelling. The same words appear in reading, listening, writing and speaking tasks.</p>
 <div class="bento">
-<div class="big"><b>112</b><span>core words in 8 topics</span></div>
+<div class="big"><b>140</b><span>core words in 10 topics</span></div>
 <div><b>4</b><span>ways to train: lists, cards, quiz, spelling</span></div>
 <div><b>🔊</b><span>audio for every word</span></div>
 <div><b id="knownc">0</b><span>words you already know</span></div>
@@ -147,6 +147,10 @@ var G=[
 ["journey","подорож","The journey took six hours."],["destination","пункт призначення","Paris is a popular destination."],["luggage","багаж","Your luggage is too heavy."],["passport","паспорт","Do not forget your passport."],["accommodation","житло (на час поїздки)","We booked accommodation near the beach."],["sightseeing","огляд визначних пам'яток","We went sightseeing in the morning."],["departure","відправлення, виліт","The departure is at nine."],["arrival","прибуття","Arrival time is 18:30."],["ticket","квиток","I bought two tickets for the concert."],["tourist","турист","The old town is full of tourists."],["abroad","за кордоном","She wants to study abroad."],["border","кордон","We crossed the border at night."],["reservation","бронювання","I made a reservation for two."],["souvenir","сувенір","I bought a small souvenir for my mother."]]],
 ["🤝 Society and relationships",[
 ["community","спільнота","The community organised a clean-up day."],["neighbour","сусід","Our neighbour is very friendly."],["culture","культура","I am interested in other cultures."],["tradition","традиція","It is a family tradition."],["opinion","думка","Everyone has the right to an opinion."],["argument","суперечка; аргумент","They had an argument about money."],["generous","щедрий","He is generous with his time."],["reliable","надійний","She is a reliable friend."],["polite","ввічливий","The waiter was very polite."],["support","підтримка; підтримувати","Thank you for your support."],["volunteer","волонтер","She works as a volunteer at a shelter."],["citizen","громадянин","Every citizen has the right to vote."],["gap","розрив, прогалина","There is a gap between rich and poor."],["trust","довіра; довіряти","Trust takes time to build."]]],
+["🛒 Shopping and money",[
+["budget","бюджет","We have a small budget for the trip."],["discount","знижка","There is a ten percent discount today."],["receipt","чек","Keep the receipt in case you need to return it."],["refund","повернення коштів","She asked for a refund."],["afford","дозволити собі","I cannot afford a new laptop."],["expensive","дорогий","The hotel was too expensive."],["bargain","вигідна покупка","The jacket was a real bargain."],["cash","готівка","Do you pay by card or in cash?"],["customer","клієнт, покупець","The customer was not happy."],["delivery","доставка","Free delivery on orders over fifty pounds."],["save","заощаджувати","I want to save ten percent of my salary."],["loan","кредит, позика","They took a loan to buy a flat."],["invest","інвестувати","She wants to invest in a small business."],["income","дохід","Their income has increased this year."]]],
+["🎭 Entertainment and free time",[
+["hobby","хобі","My hobby is photography."],["concert","концерт","We went to a concert last night."],["audience","глядачі","The audience clapped loudly."],["performance","виступ, вистава","The performance lasted two hours."],["review","відгук, рецензія","The film got a great review."],["festival","фестиваль","The festival takes place every summer."],["exhibition","виставка","The exhibition opens on Friday."],["entertain","розважати","Clowns entertain the children."],["relaxing","розслаблювальний","A walk in the park is relaxing."],["director","режисер","The director thanked the actors."],["stage","сцена","The singer walked onto the stage."],["ticket","квиток","Tickets are sold out."],["character","персонаж","The main character is a teacher."],["plot","сюжет","The plot was hard to follow."]]],
 ["⚡ Useful verbs and adjectives",[
 ["achieve","досягати","She achieved her goal."],["affect","впливати","Weather affects my mood."],["avoid","уникати","Try to avoid the rush hour."],["require","вимагати, потребувати","The job requires good English."],["involve","включати, залучати","The project involves many people."],["suggest","пропонувати","I suggest taking a taxi."],["attract","приваблювати","The festival attracts thousands of visitors."],["reduce","зменшувати","We need to reduce costs."],["increase","збільшувати(ся)","Prices increased last year."],["essential","необхідний","Sleep is essential for health."],["significant","значний","There was a significant change."],["efficient","ефективний","This method is more efficient."],["challenging","складний, але цікавий","It was a challenging task."],["common","поширений, звичайний","It is a common mistake."]]]
 ];
@@ -154,7 +158,7 @@ var ALL=[];G.forEach(function(g,gi){g[1].forEach(function(w){ALL.push({en:w[0],u
 var known={};try{known=JSON.parse(store("det-v-known")||"{}")}catch(e){known={}}
 function saveKnown(){store("det-v-known",JSON.stringify(known));document.getElementById("knownc").textContent=Object.keys(known).filter(function(k){return known[k]}).length}
 var sel=document.getElementById("scope");
-sel.innerHTML="<option value='all'>All words (112)</option>"+G.map(function(g,i){return "<option value='"+i+"'>"+g[0]+" ("+g[1].length+")</option>"}).join("");
+sel.innerHTML="<option value='all'>All words (140)</option>"+G.map(function(g,i){return "<option value='"+i+"'>"+g[0]+" ("+g[1].length+")</option>"}).join("");
 function pool(){return sel.value==="all"?ALL.slice():ALL.filter(function(w){return w.g===+sel.value})}
 saveKnown();
 

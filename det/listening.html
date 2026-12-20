@@ -398,6 +398,35 @@ var EX=[
  ["“The exam will be in the main hall.”",["True","False","Not said"],1,"It is in Room 12, not the main hall.","The history exam will take place in Room 12 on Thursday. Students must bring a pen and an ID card, but calculators are not allowed."],
  ["“Students can use calculators.”",["True","False","Not said"],1,"calculators are not allowed","The history exam will take place in Room 12 on Thursday. Students must bring a pen and an ID card, but calculators are not allowed."]]}
 ];
+EX=EX.concat([
+{t:"10 · Which sentence did you hear?",d:"Three sentences sound similar. Listen once or twice and choose the one you heard.",k:"mc",q:[
+ Q("Which sentence did you hear?","She can't come to the party.",["She can come to the party.","She can't come to the park."],"can't has a clear, longer vowel.","She can't come to the party."),
+ Q("Which sentence did you hear?","He's been working here for ten years.",["He's working here for ten years.","He worked here for ten years."],"has been + -ing: 'He's been working'.","He's been working here for ten years."),
+ Q("Which sentence did you hear?","They'd already left when I arrived.",["They already left when I arrived.","They'll already leave when I arrive."],"'d = had.","They'd already left when I arrived."),
+ Q("Which sentence did you hear?","I'd rather go by train.",["I'd rather go by plane.","I'll rather go by train."],"train vs plane.","I'd rather go by train."),
+ Q("Which sentence did you hear?","The meeting starts at thirteen hundred.",["The meeting starts at three hundred.","The meeting starts at thirty hundred."],"thir-TEEN: stress on the end.","The meeting starts at thirteen hundred."),
+ Q("Which sentence did you hear?","Could you tell me where the station is?",["Could you tell me where the stations are?","Can you tell me where the station is?"],"singular vs plural, could vs can.","Could you tell me where the station is?"),
+ Q("Which sentence did you hear?","We were told to wait outside.",["We were sold two waits outside.","We are told to wait outside."],"were told to wait.","We were told to wait outside."),
+ Q("Which sentence did you hear?","I've never seen a bigger one.",["I've never seen a bit of one.","I've never seen it bigger."],"a bigger one.","I've never seen a bigger one.")]},
+{t:"11 · Numbers, prices and times",d:"Listen and type the number, price or time. Use digits.",k:"in",q:[
+ ["Type what you hear.",["15","fifteen"],"The room has fifteen seats."],
+ ["Type what you hear.",["50","fifty"],"Tickets cost fifty pounds."],
+ ["Type what you hear.",["17","seventeen"],"The bus number is seventeen."],
+ ["Type what you hear.",["90","ninety"],"My grandmother is ninety years old."],
+ ["Type what you hear.",["13","thirteen"],"There are thirteen students in the class."],
+ ["Type what you hear.",["30","thirty"],"The class lasts thirty minutes."],
+ ["Type what you hear.",["12","twelve"],"There are twelve months in a year."],
+ ["Type what you hear.",["80","eighty"],"The speed limit is eighty kilometres per hour."]]},
+{t:"12 · Pick the best reply",d:"Listen to the speaker and choose the best reply.",k:"mc",q:[
+ Q("What is the best reply?","Sure, I'll send it this afternoon.",["Yes, it was a long meeting.","No, I live nearby."],"The speaker asks for a file.","Could you send me the report by the end of the day?"),
+ Q("What is the best reply?","Not really, I prefer the window seat.",["It is on the second floor.","I will call you tomorrow."],"A yes/no question about a seat.","Do you mind if I sit here?"),
+ Q("What is the best reply?","About twenty minutes by bus.",["It is very expensive.","I have a green one."],"How long = time.","How long does it take to get to the airport?"),
+ Q("What is the best reply?","Let's meet at six, if that suits you.",["I was at home yesterday.","The film is long."],"A suggestion.","Shall we go to the cinema this evening?"),
+ Q("What is the best reply?","I'm afraid it's sold out.",["I enjoy reading.","It is next week."],"A shop question.","Do you have this jacket in a larger size?"),
+ Q("What is the best reply?","No problem, I'll explain it again.",["It starts at nine.","I forgot my keys."],"Request for help.","Sorry, I didn't understand the last part."),
+ Q("What is the best reply?","Thanks, I'd love some tea.",["It is next to the bank.","I have lived here for years."],"An offer.","Would you like something to drink?"),
+ Q("What is the best reply?","It's due on Monday morning.",["I like history.","It is in the library."],"When = time.","When do we have to hand in the essay?")]}
+]);
 EX[1].q.forEach(function(q){q[0]="Listen and type the number, time or date."});
 EX[7].q.forEach(function(q){q[0]="Listen and type the phrase."});
 boot(EX,"det-l-");

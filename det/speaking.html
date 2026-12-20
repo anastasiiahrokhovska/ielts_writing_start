@@ -445,6 +445,37 @@ var EX=[
  ["move, love, prove",["move","love","prove"],1,"love /ʌ/, others /uː/"],
  ["most, post, cost",["most","post","cost"],2,"cost /ɒ/, the others /əʊ/"]]}
 ];
+function QQ(p,right,wr,ex){var o=shuffle([right].concat(wr));return [p,o,o.indexOf(right),ex]}
+EX=EX.concat([
+{t:"6 · Sentence stress",d:"Listen to the sentence. Which word has the strongest stress?",k:"mc",q:[
+ Q("Which word is stressed most?","never",["I","go"],"Stress the key word: I NEVER go there.","I never go there."),
+ Q("Which word is stressed most?","three",["bought","apples"],"Number is the new information.","I bought three apples."),
+ Q("Which word is stressed most?","tomorrow",["will","call"],"Time word carries the meaning.","I will call you tomorrow."),
+ Q("Which word is stressed most?","red",["like","car"],"Adjective contrast.","I like the red car."),
+ Q("Which word is stressed most?","why",["did","leave"],"Question word.","Why did you leave?"),
+ Q("Which word is stressed most?","tired",["very","today"],"Key adjective.","I am very tired today."),
+ Q("Which word is stressed most?","Friday",["meet","on"],"Day is the key.","Let's meet on Friday."),
+ Q("Which word is stressed most?","cheaper",["much","is"],"Comparative.","This one is much cheaper.")]},
+{t:"7 · Statement or question?",d:"Listen to the intonation. Is it a statement or a question?",k:"mc",q:[
+ ["Listen.",["Question","Statement"],0,"Rising intonation at the end.","You are coming tomorrow?"],
+ ["Listen.",["Statement","Question"],0,"Falling intonation.","You are coming tomorrow."],
+ ["Listen.",["Question","Statement"],0,"Yes/no questions rise.","Do you like coffee?"],
+ ["Listen.",["Statement","Question"],0,"Falling.","I like coffee."],
+ ["Listen.",["Question","Statement"],0,"Rising.","She lives in Lviv?"],
+ ["Listen.",["Statement","Question"],0,"Falling.","She lives in Lviv."],
+ ["Listen.",["Question","Statement"],0,"Rising.","Is it far from here?"],
+ ["Listen.",["Statement","Question"],0,"Falling.","It is far from here."]]},
+{t:"8 · Choose the best phrase for the situation",d:"Pick the phrase that sounds natural when you speak.",k:"mc",q:[
+ QQ("You need time to think.","Let me think for a moment.",["I do not know nothing.","Wait, please, I am silent."],"filler"),
+ QQ("You did not understand the question.","Sorry, could you repeat that?",["What? Say again!","I no understand you."],"polite"),
+ QQ("You want to give an example.","For instance, last year I travelled to Poland.",["Example is, last year Poland travel.","By example, I travel Poland."],"example"),
+ QQ("You want to change your mind.","Actually, I'd like to change that.",["Actually, I am wrong person.","Sorry, I did not never think."],"correction"),
+ QQ("You want to disagree politely.","I see what you mean, but I think differently.",["You are wrong.","I am not agree."],"polite"),
+ QQ("You want to describe a photo.","In the picture, I can see two people walking.",["In the picture it have two people walk.","On picture are two people walking."],"description"),
+ QQ("You want to say you are not sure.","I'm not completely sure, but I think it is a market.",["I am no sure but market.","Maybe, but I am not sure it is a market is."],"hedge"),
+ QQ("You want to finish your answer.","That is why I prefer working from home.",["This is the end of me.","So and so, I prefer."],"closing")]}
+]);
+EX.forEach(function(e){if(e.k!=="mc")return;if(!e.q.every(function(q){return q[2]===0}))return;e.q=e.q.map(function(q){var r=q[1][0],o=shuffle(q[1].slice());return [q[0],o,o.indexOf(r),q[3]].concat(q.slice(4))})});
 boot(EX,"det-s-");
 
 </script>
