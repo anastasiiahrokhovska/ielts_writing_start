@@ -374,6 +374,45 @@ EX=EX.concat([
  ["Text: “The company plans to open an office in Madrid next year.” Statement: The company already has an office in Madrid.",["True","False","Not stated"],1,"plans to open = does not have yet"],
  ["Text: “Light travels faster than sound.” Statement: Sound is slower than light.",["True","False","Not stated"],0,"same meaning"]]}
 ]);
+EX=EX.concat([
+{t:"Skill 9 · Word forms",d:"Choose the correct form of the word to complete the sentence.",k:"mc",q:[
+ QQ("The company made a big ____ in sales last year. (increase)","increase",["increased","increasingly"],"noun after 'a big'"),
+ QQ("She spoke ____ about her plans. (enthusiasm)","enthusiastically",["enthusiasm","enthusiastic"],"adverb modifies 'spoke'"),
+ QQ("It is ____ to drive in heavy fog. (danger)","dangerous",["danger","dangerously"],"adjective after 'is'"),
+ QQ("Their ____ helped the project succeed. (cooperate)","cooperation",["cooperative","cooperatively"],"noun after 'their'"),
+ QQ("He is a very ____ student. (rely)","reliable",["reliably","reliance"],"adjective before noun"),
+ QQ("The results were ____ different from last year. (significant)","significantly",["significance","significant"],"adverb before adjective"),
+ QQ("We need a ____ solution to this problem. (practice)","practical",["practically","practise"],"adjective before noun"),
+ QQ("The ____ of the new bridge took three years. (construct)","construction",["constructive","constructed"],"noun after 'the'")]},
+{t:"Skill 10 · Collocations",d:"Choose the word that naturally goes with the other word.",k:"mc",q:[
+ QQ("make a ____","decision",["homework","photo"],"make a decision"),
+ QQ("do the ____","shopping",["mistake","effort"],"do the shopping"),
+ QQ("heavy ____","traffic",["success","opinion"],"heavy traffic"),
+ QQ("take a ____","risk",["promise","damage"],"take a risk"),
+ QQ("strongly ____ with someone","disagree",["happen","explain"],"strongly disagree"),
+ QQ("pay ____ to a lecture","attention",["money for","work"],"pay attention"),
+ QQ("raise ____ about a problem","awareness",["a salary of","an exam"],"raise awareness"),
+ QQ("meet a ____","deadline",["weather","gift"],"meet a deadline")]},
+{t:"Skill 11 · Paraphrase",d:"Choose the sentence with the same meaning.",k:"mc",q:[
+ ["“Few people attended the lecture.”",["Not many people came to the lecture.","Many people came to the lecture.","Nobody came to the lecture."],0,"few = not many"],
+ ["“She hardly ever eats meat.”",["She almost never eats meat.","She often eats meat.","She eats meat every day."],0,"hardly ever = almost never"],
+ ["“The film was too long for me to enjoy.”",["I could not enjoy the film because it was so long.","The film was short and enjoyable.","I enjoyed the long film."],0,"too + adjective = negative result"],
+ ["“Unless you hurry, you will miss the bus.”",["If you do not hurry, you will miss the bus.","If you hurry, you will miss the bus.","You will catch the bus anyway."],0,"unless = if not"],
+ ["“He is not as tall as his brother.”",["His brother is taller than he is.","He is taller than his brother.","They are the same height."],0,"not as tall as = shorter"],
+ ["“The meeting was put off until Friday.”",["The meeting was postponed to Friday.","The meeting was cancelled.","The meeting happened on Friday already."],0,"put off = postpone"],
+ ["“I would rather stay at home.”",["I prefer to stay at home.","I must stay at home.","I cannot stay at home."],0,"would rather = prefer"],
+ ["“Despite being tired, she kept working.”",["She was tired but she kept working.","She stopped because she was tired.","She was not tired."],0,"despite = but"]]},
+{t:"Skill 12 · Main idea",d:"Read the short text and choose the main idea.",k:"mc",q:[
+ ["“Sleep helps the brain store new information. Students who sleep well remember more, and they also concentrate better the next day.”",["Good sleep helps learning.","Students should study at night.","The brain does not need rest."],0,"main idea"],
+ ["“Many cities now have bike lanes. Cycling is cheap, healthy and fast in busy centres, so more people leave their cars at home.”",["Bike lanes encourage people to cycle.","Cars are getting faster.","Cycling is dangerous."],0,"main idea"],
+ ["“Plastic bags take hundreds of years to break down. Some shops now charge for them, and many customers bring their own bags.”",["Charging for bags reduces plastic waste.","Plastic is cheap to make.","Shops sell fewer products."],0,"main idea"],
+ ["“Learning a language is easier if you use it every day. Even ten minutes of speaking or reading helps more than one long lesson a week.”",["Short daily practice works best.","Long weekly lessons are the best.","Reading is useless."],0,"main idea"],
+ ["“Remote work saves commuting time, but some workers feel lonely. Companies try to solve this with regular video meetings.”",["Remote work has benefits and a problem.","Everyone should work in an office.","Video meetings are expensive."],0,"main idea"],
+ ["“Honey never spoils. Archaeologists have found edible honey in ancient tombs, because it has very little water and bacteria cannot grow in it.”",["Honey can last for a very long time.","Bacteria need honey to grow.","Tombs are full of food."],0,"main idea"],
+ ["“Volunteers clean the beach every Saturday. In one year they collected over two tonnes of rubbish.”",["Volunteers keep the beach clean.","The beach is closed on Saturdays.","Rubbish is useful."],0,"main idea"],
+ ["“Museums are changing. Many now offer online tours, so people can visit exhibitions from home.”",["Museums are going digital.","Museums are closing.","Exhibitions are free."],0,"main idea"]]}
+]);
+EX.forEach(function(e){if(e.k!=="mc")return;var all0=e.q.every(function(q){return q[2]===0});if(!all0)return;e.q=e.q.map(function(q){var r=q[1][0],o=shuffle(q[1].slice());return [q[0],o,o.indexOf(r),q[3]].concat(q.slice(4))})});
 /* interactive sets go into their own container, skill builders below */
 (function(){var w=document.getElementById("exwrap");w.id="exwrap_real";var ir=document.getElementById("irwrap");ir.id="exwrap";boot(IR,"det-r-ir-");ir.id="irwrap";w.id="exwrap";boot(EX.slice(2),"det-r-")})();
 

@@ -484,6 +484,36 @@ EX=EX.concat([
  ["There are two windows. They are large. They are on the left.","There are two large windows on the left."],
  ["The boat is small. It is red. It is next to the jetty.","A small red boat is next to the jetty."]]}
 ]);
+EX=EX.concat([
+{t:"13 · Find and fix the mistake",d:"Choose the corrected sentence.",k:"mc",q:[
+ ["“There is three people on the bench.”",["There are three people on the bench.","There be three people on the bench.","There is three peoples on the bench."],0,"are + plural"],
+ ["“The man wear a blue jacket.”",["The man is wearing a blue jacket.","The man wearing a blue jacket is.","The man wears a blue jackets."],0,"present continuous"],
+ ["“She look at the sea.”",["She is looking at the sea.","She looking at the sea.","She looks at sea."],0,"verb form"],
+ ["“In the background, it have many trees.”",["In the background, there are many trees.","In the background, it has many trees.","In background there is many trees."],0,"there are"],
+ ["“I am agree with this opinion.”",["I agree with this opinion.","I am agreeing with this opinion.","I agree to this opinion."],0,"agree is a verb"],
+ ["“Many peoples like online shopping.”",["Many people like online shopping.","Many peoples likes online shopping.","Many people likes online shopping."],0,"people is plural"],
+ ["“He is more taller than me.”",["He is taller than me.","He is more tall than me.","He is tallest than me."],0,"comparative"],
+ ["“Yesterday I go to the park.”",["Yesterday I went to the park.","Yesterday I going to the park.","Yesterday I have go to the park."],0,"past simple"]]},
+{t:"14 · Opinion starters",d:"Choose the best sentence for an opinion answer.",k:"mc",q:[
+ ["You want to give your opinion:",["In my opinion, online lessons are more flexible.","Online lessons flexible for me opinion.","My opinion are online lessons."],0,"opinion"],
+ ["You want to give a reason:",["This is because students save time.","This is because of students save time.","Because that students time."],0,"reason"],
+ ["You want to give an example:",["For example, I can study after work.","For example of, I study after work.","Example, I am study after work."],0,"example"],
+ ["You want to show contrast:",["On the other hand, it can be lonely.","On other hand it lonely can.","In other hand, it is lonely."],0,"contrast"],
+ ["You want to finish your answer:",["To sum up, I prefer studying online.","In the end up, I prefer study online.","Summing, I am preferring online."],0,"conclusion"],
+ ["You want to disagree politely:",["I see your point, but I do not completely agree.","I no agree with you at all.","Your point is wrong thing."],0,"polite"],
+ ["You want to say something is likely:",["It is likely that prices will rise.","It likely that prices rising.","Likely prices will to rise."],0,"likely"],
+ ["You want to add an idea:",["Moreover, it is cheaper than a classroom course.","Moreover of that, cheaper it is.","Also moreover, is cheaper."],0,"addition"]]},
+{t:"15 · Interactive Writing follow-up",d:"Write a short answer (2–3 sentences). Then compare with the model.",k:"rv",q:[
+ ["Do you think remote work is better than working in an office? Why?","I think remote work is better for most people because it saves commuting time. However, some people need an office to stay motivated."],
+ ["Should schools teach cooking? Explain.","Yes, schools should teach cooking because it is a useful life skill. Students can learn to eat healthily and save money."],
+ ["Is it better to rent or to buy a home?","Renting is better for young people because it is flexible. Buying is a good long-term investment, but it needs a lot of money."],
+ ["How can cities reduce traffic?","Cities can build more bike lanes and improve public transport. They can also charge drivers for entering the centre."],
+ ["Do you prefer studying alone or in a group?","I prefer studying alone because I can concentrate better. Still, a group helps me understand difficult topics."],
+ ["What is the main advantage of social media?","It helps people stay in touch with friends and family. It also gives quick access to news and ideas."],
+ ["Should students wear uniforms?","Uniforms make students feel equal and save time in the morning. On the other hand, they limit self-expression."],
+ ["Is it important to learn a second language?","Yes, because it opens more job opportunities. It also helps you understand other cultures."]]}
+]);
+EX.forEach(function(e){if(e.k!=="mc")return;var all0=e.q.every(function(q){return q[2]===0});if(!all0)return;e.q=e.q.map(function(q){var r=q[1][0],o=shuffle(q[1].slice());return [q[0],o,o.indexOf(r),q[3]].concat(q.slice(4))})});
 boot(EX,"det-w-");
 
 </script>
